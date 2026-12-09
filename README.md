@@ -47,7 +47,14 @@ The app is served at `/app`. `/` opens the app as well, unless `LANDING_ENABLED`
 
 ### Behind your own reverse proxy
 
-CookPal counts sign-in attempts per visitor, so a reverse proxy in front (for HTTPS) has to set `X-Forwarded-For`. Traefik, Caddy and Nginx Proxy Manager do that by default; with a hand-written nginx config add `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`.
+CookPal counts sign-in attempts per visitor, so it needs to know how many reverse proxies sit in front of it: set `PROXY_HOPS` in `.env`. The visitor's address is then read that many places from the right of `X-Forwarded-For`, where only your proxies wrote; anything a visitor sends themselves is ignored.
+
+| Setup | `PROXY_HOPS` |
+|---|---|
+| Nothing in front, `httpPort` is reached from the internet | `0` |
+| One reverse proxy for HTTPS (Traefik, Caddy, Nginx Proxy Manager), the default | `1` |
+| Cloudflare or another CDN in front of that reverse proxy | `2` |
+
 
 ### First start
 

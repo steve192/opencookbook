@@ -11,6 +11,7 @@ services:
       - DEBUG_MODE=${DEBUG_MODE}
       # Becomes client_max_body_size. The backend gets the same number below.
       - MAX_UPLOAD_SIZE_MB=${MAX_UPLOAD_SIZE_MB:-30}
+      - PROXY_HOPS=${PROXY_HOPS:-1}
     depends_on:
       - backend
       - frontend
