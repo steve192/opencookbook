@@ -140,10 +140,10 @@ const seedRecipes = async (api, photosDir) => {
 const seedWeekplan = async (api, recipeIds, monday) => {
   for (const [offset, meals] of weekIn(api.lang).entries()) {
     const recipes = meals.map((meal) => meal.text ?
-      {type: 'SIMPLE_RECIPE', id: randomUUID(), title: meal.text} :
+      {type: 'SIMPLE_RECIPE', title: meal.text} :
       {
         type: 'NORMAL_RECIPE',
-        id: recipeIds[meal.recipe],
+        recipeId: recipeIds[meal.recipe],
         servings: meal.leftoverOf === undefined ? meal.servings : null,
         leftoverOf: meal.leftoverOf === undefined ? null : isoDay(monday, meal.leftoverOf),
       });
