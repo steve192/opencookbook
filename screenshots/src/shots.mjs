@@ -4,12 +4,22 @@
  * screenshot should.
  */
 
+import path from 'node:path';
 import {IMPORT_URL} from './sample-data.mjs';
 
 // The few texts a shot has to find on screen, from the app's en.json and de.json.
 const LABELS = {
-  en: {choosePhoto: 'Choose a photo', startTimer: 'Start', longTimer: '45 minutes', tickedIngredient: 'chopped tomatoes'},
-  de: {choosePhoto: 'Foto auswählen', startTimer: 'Start', longTimer: '45 Minuten', tickedIngredient: 'gehackte Tomaten'},
+  en: {choosePhoto: 'Choose a photo', cookFromPhoto: 'Cook from a photo (experimental)', startTimer: 'Start', longTimer: '45 minutes',
+    tickedIngredient: 'chopped tomatoes'},
+  de: {choosePhoto: 'Foto auswählen', cookFromPhoto: 'Kochen per Foto (experimentell)', startTimer: 'Start', longTimer: '45 Minuten',
+    tickedIngredient: 'gehackte Tomaten'},
+};
+
+// What the vision model named on the ingredients photo, as the server matches it to the demo
+// account's ingredients. None of the sample recipes uses the rest of what it named.
+const RECOGNISED = {
+  en: ['garlic', 'onion', 'potatoes', 'coriander'],
+  de: ['Knoblauch', 'Zwiebel', 'Kartoffeln', 'Koriander'],
 };
 
 /**
@@ -31,6 +41,37 @@ const STORE_SHOTS = [
   {
     name: 'recipe-list',
     open: async ({go}) => go('myRecipes'),
+  },
+  {
+    name: 'ingredient-scan',
+    open: async ({page, go, settle, lang, labels, photosDir}) => {
+      // Reading the photo needs the ML subsystem. The server is told to offer it, and the job is
+      // answered here: queued first, then done with the demo account's own ingredients.
+      await page.route('**/api/v1/instance', async (route) => {
+        const response = await route.fetch();
+        await route.fulfill({response, json: {...await response.json(), ingredientScanEnabled: true}});
+      });
+      await page.route('**/api/v1/ml/ingredient-scan', (route) => route.fulfill({
+        json: {id: 'ingredients', jobType: 'ingredient_scan', status: 'QUEUED', queuePosition: 0},
+      }));
+      await page.route('**/api/v1/ml/jobs/*', async (route) => {
+        if (route.request().method() !== 'GET') {
+          return route.fulfill({status: 204});
+        }
+        const own = await route.fetch({url: route.request().url().replace(/\/ml\/jobs\/.*$/, '/ingredients')});
+        const ingredients = (await own.json()).filter((ingredient) => RECOGNISED[lang].includes(ingredient.name));
+        await route.fulfill({json: {id: 'ingredients', jobType: 'ingredient_scan', status: 'COMPLETED', ingredients}});
+      });
+
+      // Through the add menu's own way in, which asks for the photo straight away.
+      await go('myRecipes');
+      await page.getByTestId('add-menu').click();
+      const chooser = page.waitForEvent('filechooser');
+      await page.getByText(labels.cookFromPhoto, {exact: true}).click();
+      await (await chooser).setFiles(path.join(photosDir, 'ingredients.jpg'));
+      await page.getByText(RECOGNISED[lang][0], {exact: true}).waitFor();
+      await settle(page);
+    },
   },
   {
     name: 'recipe-detail',

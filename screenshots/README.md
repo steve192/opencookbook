@@ -17,18 +17,19 @@ Screenshots are written to `out/<language>/<device>/` in dark mode, at 1080 x 21
 | # | Screen | What is shown |
 |---|---|---|
 | 01 | Recipe list | Two recipe groups and the loose recipes |
-| 02 | Recipe detail | Shakshuka with times, diet and ingredients |
-| 03 | Week plan | The current week, including leftovers and a meal without a recipe |
-| 04 | Shopping list | Items sorted into aisles, with icons |
-| 05 | Guided cooking | A step with highlighted ingredients, one ticked, a running timer and one ready to start |
-| 06 | Recipe scanning | A cookbook page with one corner being dragged into place, magnifier showing |
-| 07 | Recipe import | The import screen with a recipe link typed in, not yet imported |
-| 08 | Nutrition | Shakshuka with its nutrition sheet open |
-| 09 | Week suggestion | The week the planner proposes for next week, before it is accepted |
-| 10 | Household | A household of two: the demo user and a second member |
-| 11 to 18 | Kitchen tools | Each tool with its default inputs; on the desktop the result floats beside the questions |
+| 02 | Ingredient scan | "What should I cook?" after a photo of ingredients, opened from the add menu, with the recognised ones chosen |
+| 03 | Recipe detail | Shakshuka with times, diet and ingredients |
+| 04 | Week plan | The current week, including leftovers and a meal without a recipe |
+| 05 | Shopping list | Items sorted into aisles, with icons |
+| 06 | Guided cooking | A step with highlighted ingredients, one ticked, a running timer and one ready to start |
+| 07 | Recipe scanning | A cookbook page with one corner being dragged into place, magnifier showing |
+| 08 | Recipe import | The import screen with a recipe link typed in, not yet imported |
+| 09 | Nutrition | Shakshuka with its nutrition sheet open |
+| 10 | Week suggestion | The week the planner proposes for next week, before it is accepted |
+| 11 | Household | A household of two: the demo user and a second member |
+| 12 to 19 | Kitchen tools | Each tool with its default inputs; on the desktop the result floats beside the questions |
 
-The store listing uses the first six. The others are for the landing page; only the kitchen tools are
+The store listing uses the first seven. The others are for the landing page; only the kitchen tools are
 also taken on the desktop.
 
 ## Options
@@ -84,8 +85,9 @@ Changes are picked up on the next `./run.sh`, which rebuilds the runner image fr
 A feature that only some versions have is simply missing from the screenshots of the others, as
 leftovers in the week plan are until they are released.
 
-Recipe scanning needs the ML subsystem, which is left out. The shot answers the page edge
-detection itself, inside the browser.
+Both scans need the ML subsystem, which is left out. Their shots answer it inside the browser:
+the recipe scan its page edge detection, the ingredient scan the instance's offer of it and the
+job, with the demo account's ingredients the vision model named on that photo.
 
 ## Licensing
 
