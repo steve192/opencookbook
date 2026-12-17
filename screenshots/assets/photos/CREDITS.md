@@ -18,3 +18,4 @@ No attribution is required; the sources are listed anyway so the licenses can be
 | applePie.jpg | CC0 | W.carter | [File:Apple cake with vanilla ice cream 2.jpg](https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg) |
 | salmon.jpg | CC0 | Daderot | [File:Salmon, pan-seared and glazed, with Brussels sprouts and root vegetables - Massachusetts.jpg](https://commons.wikimedia.org/wiki/File:Salmon,_pan-seared_and_glazed,_with_Brussels_sprouts_and_root_vegetables_-_Massachusetts.jpg) |
 | woodTable.jpg | CC0 | Rico Cilliers (Processing) Charlotte Baglioni (Scanning) Dimitrios Savva Jenelle van Heerden (Scanning) Amal Kumar Rob Tuytel Dario Barresi (Processing) | [File:Wood table large diff 8k (PNG).png](https://commons.wikimedia.org/wiki/File:Wood_table_large_diff_8k_(PNG).png) |
+| ingredients.jpg | CC0 | Syd Wachs videmusart | [File:Fresh Ingredients (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Fresh_Ingredients_(Unsplash).jpg) |

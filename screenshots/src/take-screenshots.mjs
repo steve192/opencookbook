@@ -127,7 +127,7 @@ try {
 
         const file = shotFile(dir, shot.name);
         try {
-          await shot.open({page, go, settle, labels: labelsFor(lang), scanPhoto, ...account});
+          await shot.open({page, go, settle, lang, labels: labelsFor(lang), photosDir: PHOTOS_DIR, scanPhoto, ...account});
           await page.screenshot({path: file});
           await sharp(file).resize({width: device.landingWidth}).webp({quality: LANDING_QUALITY})
               .toFile(path.join(landingShotDir(lang, device.name), `${shot.name}.webp`));
