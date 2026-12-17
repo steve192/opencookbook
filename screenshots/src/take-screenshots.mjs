@@ -14,7 +14,8 @@ import {renderBanner} from './banner.mjs';
 import {LANGUAGES} from './sample-data.mjs';
 import {renderScanPhoto} from './scan-photo.mjs';
 import {seed} from './seed.mjs';
-import {labelsFor, SHOTS} from './shots.mjs';
+import {showTouches, startRecording} from './recording.mjs';
+import {labelsFor, README_DEMO, SHOTS} from './shots.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (!process.env.COOKPAL_WEB_URL || !process.env.COOKPAL_API_URL) {
@@ -48,6 +49,12 @@ const LANDING_QUALITY = 90;
 const BANNER_DEVICE = 'phone';
 const BANNER_SHOTS = ['recipe-list', 'recipe-detail', 'weekplan'];
 
+// The project README shows the walk-through and a row of these, from the phone.
+const README_OUT = path.join(OUT_DIR, 'readme');
+const README_STILLS = ['recipe-detail', 'weekplan', 'shopping-list', 'guided-cooking'];
+const README_WIDTH = 360;
+const README_QUALITY = 70;
+
 // The web app is served below /app; the root belongs to the landing page.
 const APP_URL = `${WEB_URL}/app`;
 
@@ -59,9 +66,12 @@ const {values: args} = parseArgs({options: {
   only: {type: 'string'},
 }});
 const languages = args.lang.split(',');
-const shots = args.only ? SHOTS.filter((shot) => args.only.split(',').includes(shot.name)) : SHOTS;
-if (shots.length === 0) {
-  throw new Error(`No shot is called ${args.only}; there are ${SHOTS.map((shot) => shot.name).join(', ')}`);
+const wanted = (name) => !args.only || args.only.split(',').includes(name);
+const shots = SHOTS.filter((shot) => wanted(shot.name));
+const recordsDemo = wanted(README_DEMO.name) && languages.includes(README_DEMO.lang);
+if (shots.length === 0 && !recordsDemo) {
+  const names = [...SHOTS, README_DEMO].map((shot) => shot.name).join(', ');
+  throw new Error(`Nothing to take for --only ${args.only} --lang ${args.lang}; there are ${names}`);
 }
 
 // The banner needs three particular shots, which a run with --only may leave out.
@@ -84,12 +94,57 @@ const settle = async (page) => {
   await page.waitForTimeout(800);
 };
 
-// Clears what an earlier run left, so that only this run's pictures get copied to the landing page.
+/** A fresh browser page signed in to the demo account, as the web app remembers a sign in. */
+const openApp = async (device, lang, account) => {
+  const context = await browser.newContext({
+    ...device.context, locale: LOCALES[lang], colorScheme: COLOR_SCHEME,
+  });
+  // Only once, so a refreshed token is kept.
+  await context.addInitScript(({token, refreshToken, apiUrl}) => {
+    if (!localStorage.getItem('authToken')) {
+      localStorage.setItem('authToken', token);
+      localStorage.setItem('refreshToken', refreshToken);
+      localStorage.setItem('backendUrl', apiUrl);
+    }
+  }, {token: account.token, refreshToken: account.refreshToken, apiUrl: API_URL});
+  const page = await context.newPage();
+  const go = async (route) => {
+    await page.goto(`${APP_URL}/${route}`);
+    await settle(page);
+  };
+  return {context, page, go};
+};
+
+const recordDemo = async (lang, account) => {
+  const device = DEVICES.find((candidate) => candidate.name === README_DEMO.device);
+  const {context, page, go} = await openApp(device, lang, account);
+  const file = path.join(README_OUT, 'demo.webp');
+  await showTouches(context);
+  try {
+    await README_DEMO.prepare({go, ...account});
+    const cdp = await context.newCDPSession(page);
+    const stop = await startRecording(page, cdp);
+    await README_DEMO.play({page, cdp, lang, labels: labelsFor(lang), ...account});
+    const {frames, seconds} = await stop({file, outWidth: README_WIDTH, quality: README_QUALITY});
+    console.log(`[${lang}] ${path.relative(root, file)}: ${frames} frames, ${seconds.toFixed(1)} s`);
+  } catch (error) {
+    await page.screenshot({path: file.replace(/\.webp$/, '.failed.png')}).catch(() => undefined);
+    throw new Error(`Recording "${README_DEMO.name}" failed: ${error.message}`, {cause: error});
+  } finally {
+    await context.close();
+  }
+};
+
+// Clears what an earlier run left, so that only this run's pictures get copied.
 await fs.rm(LANDING_OUT, {recursive: true, force: true});
+await fs.rm(README_OUT, {recursive: true, force: true});
+await fs.mkdir(README_OUT, {recursive: true});
 
 // In Docker the app is served from plain http addresses that are not localhost; Chromium would
-// hold back what it reserves for secure pages, such as crypto.randomUUID.
+// hold back what it reserves for secure pages, such as crypto.randomUUID. The full Chromium build,
+// as the default headless shell ignores the flag.
 const browser = await chromium.launch({
+  channel: 'chromium',
   args: [`--unsafely-treat-insecure-origin-as-secure=${WEB_URL},${API_URL}`],
 });
 try {
@@ -108,22 +163,7 @@ try {
       await fs.mkdir(landingShotDir(lang, device.name), {recursive: true});
 
       for (const [index, shot] of deviceShots.entries()) {
-        const context = await browser.newContext({
-          ...device.context, locale: LOCALES[lang], colorScheme: COLOR_SCHEME,
-        });
-        // Signed in the way the web app remembers it; only once, so a refreshed token is kept.
-        await context.addInitScript(({token, refreshToken, apiUrl}) => {
-          if (!localStorage.getItem('authToken')) {
-            localStorage.setItem('authToken', token);
-            localStorage.setItem('refreshToken', refreshToken);
-            localStorage.setItem('backendUrl', apiUrl);
-          }
-        }, {token: account.token, refreshToken: account.refreshToken, apiUrl: API_URL});
-        const page = await context.newPage();
-        const go = async (route) => {
-          await page.goto(`${APP_URL}/${route}`);
-          await settle(page);
-        };
+        const {context, page, go} = await openApp(device, lang, account);
 
         const file = shotFile(dir, shot.name);
         try {
@@ -131,6 +171,10 @@ try {
           await page.screenshot({path: file});
           await sharp(file).resize({width: device.landingWidth}).webp({quality: LANDING_QUALITY})
               .toFile(path.join(landingShotDir(lang, device.name), `${shot.name}.webp`));
+          if (lang === README_DEMO.lang && device.name === README_DEMO.device && README_STILLS.includes(shot.name)) {
+            await sharp(file).resize({width: README_WIDTH}).webp({quality: README_QUALITY})
+                .toFile(path.join(README_OUT, `${shot.name}.webp`));
+          }
           console.log(`[${lang}] ${index + 1}/${deviceShots.length} ${path.relative(root, file)}`);
         } catch (error) {
           await page.screenshot({path: file.replace(/\.png$/, '.failed.png')}).catch(() => undefined);
@@ -139,6 +183,10 @@ try {
           await context.close();
         }
       }
+    }
+
+    if (recordsDemo && lang === README_DEMO.lang) {
+      await recordDemo(lang, account);
     }
 
     if (takesBanner) {

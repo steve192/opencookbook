@@ -8,6 +8,8 @@ No attribution is required; the sources are listed anyway so the licenses can be
 | pancakes.jpg | CC0 | Piotr Chrobot chrumo | [File:Pancakes (Unsplash CKipn7XSyEU).jpg](https://commons.wikimedia.org/wiki/File:Pancakes_(Unsplash_CKipn7XSyEU).jpg) |
 | shakshuka.jpg | CC0 | Jarosław Ceborski jarson | [File:Shakshuka (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Shakshuka_(Unsplash).jpg) |
 | bolognese.jpg | CC0 | Benoît Prieur | [File:Spaghetti Bolognese - Pizzeria Bella Italia (Crépieux-la-Pape) en février 2022.jpg](https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_-_Pizzeria_Bella_Italia_(Cr%C3%A9pieux-la-Pape)_en_f%C3%A9vrier_2022.jpg) |
+| bolognese2.jpg | CC0 | Andy Li | [File:Spaghetti bolognese - Enzo's 2026-04-21.jpg](https://commons.wikimedia.org/wiki/File:Spaghetti_bolognese_-_Enzo%27s_2026-04-21.jpg) |
+| bolognese3.jpg | CC0 | Andy Li | [File:Spaghetti Bolognese - Figaros, Brighton 2023-10-06.jpg](https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_-_Figaros,_Brighton_2023-10-06.jpg) |
 | pumpkinSoup.jpg | CC0 | Cala cala_maffia | [File:Autumn Soup (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Autumn_Soup_(Unsplash).jpg) |
 | chickenCurry.jpg | CC0 | Abhilashsnair | [File:Chicken curry Trivandrum.jpg](https://commons.wikimedia.org/wiki/File:Chicken_curry_Trivandrum.jpg) |
 | greekSalad.jpg | CC0 | Benoît Prieur | [File:Tavern Library (Likotinarea) - salade grecque.jpg](https://commons.wikimedia.org/wiki/File:Tavern_Library_(Likotinarea)_-_salade_grecque.jpg) |

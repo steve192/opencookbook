@@ -28,7 +28,7 @@ export const GROUPS = {
 // [amount, unit, english name, german name]
 const RECIPES = [
   {
-    key: 'bolognese', photo: 'bolognese', servings: 4, preparationTime: 20, totalTime: 70,
+    key: 'bolognese', photos: ['bolognese', 'bolognese2', 'bolognese3'], servings: 4, preparationTime: 20, totalTime: 70,
     recipeType: 'MEAT', mealTypes: ['LUNCH', 'DINNER'], groups: [],
     title: {en: 'Spaghetti Bolognese', de: 'Spaghetti Bolognese'},
     ingredients: [
@@ -65,7 +65,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'shakshuka', photo: 'shakshuka', servings: 2, preparationTime: 10, totalTime: 30,
+    key: 'shakshuka', photos: ['shakshuka'], servings: 2, preparationTime: 10, totalTime: 30,
     recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'LUNCH'], groups: ['quick'],
     title: {en: 'Shakshuka with feta', de: 'Shakshuka mit Feta'},
     ingredients: [
@@ -98,7 +98,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'pancakes', photo: 'pancakes', servings: 4, preparationTime: 10, totalTime: 25,
+    key: 'pancakes', photos: ['pancakes'], servings: 4, preparationTime: 10, totalTime: 25,
     recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST'], groups: ['quick', 'baking'],
     title: {en: 'Fluffy pancakes with berries', de: 'Fluffige Pancakes mit Beeren'},
     ingredients: [
@@ -127,7 +127,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'pumpkinSoup', photo: 'pumpkinSoup', servings: 4, preparationTime: 15, totalTime: 40,
+    key: 'pumpkinSoup', photos: ['pumpkinSoup'], servings: 4, preparationTime: 15, totalTime: 40,
     recipeType: 'VEGAN', mealTypes: ['LUNCH', 'DINNER'], groups: [],
     title: {en: 'Creamy pumpkin soup', de: 'Cremige Kürbissuppe'},
     ingredients: [
@@ -155,7 +155,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'chickenCurry', photo: 'chickenCurry', servings: 4, preparationTime: 20, totalTime: 45,
+    key: 'chickenCurry', photos: ['chickenCurry'], servings: 4, preparationTime: 20, totalTime: 45,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
     title: {en: 'Chicken curry', de: 'Hähnchen-Curry'},
     ingredients: [
@@ -187,7 +187,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'greekSalad', photo: 'greekSalad', servings: 2, preparationTime: 15, totalTime: 15,
+    key: 'greekSalad', photos: ['greekSalad'], servings: 2, preparationTime: 15, totalTime: 15,
     recipeType: 'VEGETARIAN', mealTypes: ['LUNCH'], groups: ['quick'],
     title: {en: 'Greek salad', de: 'Griechischer Salat'},
     ingredients: [
@@ -213,7 +213,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'pizza', photo: 'pizza', servings: 2, preparationTime: 30, totalTime: 120,
+    key: 'pizza', photos: ['pizza'], servings: 2, preparationTime: 30, totalTime: 120,
     recipeType: 'VEGETARIAN', mealTypes: ['DINNER'], groups: [],
     title: {en: 'Pizza Margherita', de: 'Pizza Margherita'},
     ingredients: [
@@ -241,7 +241,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'risotto', photo: 'risotto', servings: 4, preparationTime: 15, totalTime: 40,
+    key: 'risotto', photos: ['risotto'], servings: 4, preparationTime: 15, totalTime: 40,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
     title: {en: 'Chicken & mushroom risotto', de: 'Risotto mit Hähnchen und Pilzen'},
     ingredients: [
@@ -272,7 +272,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'bananaBread', photo: 'bananaBread', servings: 12, preparationTime: 15, totalTime: 75,
+    key: 'bananaBread', photos: ['bananaBread'], servings: 12, preparationTime: 15, totalTime: 75,
     recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'SNACK'], groups: ['baking'],
     title: {en: 'Banana bread with walnuts', de: 'Bananenbrot mit Walnüssen'},
     ingredients: [
@@ -298,7 +298,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'chili', photo: 'chili', servings: 6, preparationTime: 20, totalTime: 60,
+    key: 'chili', photos: ['chili'], servings: 6, preparationTime: 20, totalTime: 60,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
     title: {en: 'Chili con carne', de: 'Chili con Carne'},
     ingredients: [
@@ -325,7 +325,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'applePie', photo: 'applePie', servings: 8, preparationTime: 30, totalTime: 90,
+    key: 'applePie', photos: ['applePie'], servings: 8, preparationTime: 30, totalTime: 90,
     recipeType: 'VEGETARIAN', mealTypes: ['DESSERT'], groups: ['baking'],
     title: {en: 'Apple cake with vanilla ice cream', de: 'Apfelkuchen mit Vanilleeis'},
     ingredients: [
@@ -353,7 +353,7 @@ const RECIPES = [
     },
   },
   {
-    key: 'salmon', photo: 'salmon', servings: 2, preparationTime: 15, totalTime: 35,
+    key: 'salmon', photos: ['salmon'], servings: 2, preparationTime: 15, totalTime: 35,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: ['quick'],
     title: {en: 'Glazed salmon with roast vegetables', de: 'Glasierter Lachs mit Ofengemüse'},
     ingredients: [
@@ -465,7 +465,7 @@ export const DISPLAY_NAME = 'Alex';
 
 export const recipesIn = (lang) => RECIPES.map((recipe) => ({
   key: recipe.key,
-  photo: recipe.photo,
+  photos: recipe.photos,
   groups: recipe.groups,
   body: {
     title: recipe.title[lang],

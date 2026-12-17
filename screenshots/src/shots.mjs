@@ -5,14 +5,17 @@
  */
 
 import path from 'node:path';
-import {IMPORT_URL} from './sample-data.mjs';
+import {flick, touch} from './recording.mjs';
+import {IMPORT_URL, recipeTitle} from './sample-data.mjs';
 
 // The few texts a shot has to find on screen, from the app's en.json and de.json.
 const LABELS = {
   en: {choosePhoto: 'Choose a photo', cookFromPhoto: 'Cook from a photo (experimental)', startTimer: 'Start', longTimer: '45 minutes',
-    tickedIngredient: 'chopped tomatoes'},
+    tickedIngredient: 'chopped tomatoes', weekplanTab: 'Week plan', shoppingTab: 'Shopping', next: 'Next',
+    addToList: 'Add to shopping list', addItems: /^Add \d+ items?$/},
   de: {choosePhoto: 'Foto auswählen', cookFromPhoto: 'Kochen per Foto (experimentell)', startTimer: 'Start', longTimer: '45 Minuten',
-    tickedIngredient: 'gehackte Tomaten'},
+    tickedIngredient: 'gehackte Tomaten', weekplanTab: 'Wochenplan', shoppingTab: 'Einkaufen', next: 'Weiter',
+    addToList: 'Auf die Einkaufsliste', addItems: /^\d+ Artikel hinzufügen$/},
 };
 
 // What the vision model named on the ingredients photo, as the server matches it to the demo
@@ -206,5 +209,105 @@ export const SHOTS = [
     },
   })),
 ];
+
+/**
+ * The animation at the top of the project README: the recipe list, one recipe with its photos and
+ * nutrition, cooking it, putting it on the shopping list and ticking items off, then the week plan.
+ * Paced like a person using the app.
+ */
+export const README_DEMO = {
+  name: 'readme-demo',
+  lang: 'en',
+  device: 'phone',
+  // Opens the recipe once beforehand, so its photos are cached and do not load in front of the camera.
+  prepare: async ({go, recipeIds}) => {
+    await go(`recipe?recipeId=${recipeIds.bolognese}`);
+    await go('myRecipes');
+  },
+  play: async ({page, cdp, recipeIds, lang, labels}) => {
+    const {width, height} = page.viewportSize();
+    const centre = width / 2;
+    const pause = (ms) => page.waitForTimeout(ms);
+    const tap = (locator) => touch(page, cdp, locator.filter({visible: true}).first());
+    const swipeUp = (distance, ms = 220) =>
+      flick(page, cdp, [centre, height * 0.75], [centre, height * 0.75 - distance], ms);
+    const swipeDown = (distance, ms = 220) =>
+      flick(page, cdp, [centre, height * 0.3], [centre, height * 0.3 + distance], ms);
+    const swipeLeft = (y) => flick(page, cdp, [width * 0.85, y], [width * 0.2, y], 220);
+    // Scrolls on until the target sits in the upper part of the screen, or the page ends with it in view.
+    const scrollTo = async (locator) => {
+      const target = locator.filter({visible: true}).first();
+      let lastTop;
+      for (let swipe = 0; swipe < 12; swipe++) {
+        const box = await target.boundingBox();
+        const bottom = box && box.y + box.height;
+        if (box && (bottom < height * 0.7 || (box.y === lastTop && bottom < height))) {
+          return;
+        }
+        lastTop = box?.y;
+        await swipeUp(280, 260);
+        await pause(500);
+      }
+      throw new Error(`Scrolled to the end without reaching ${locator}`);
+    };
+    const back = () => tap(page.getByRole('button', {name: 'Back', exact: true}));
+
+    await pause(1500);
+    await swipeUp(300, 180);
+    await pause(1400);
+    await swipeUp(260, 200);
+    await pause(1200);
+    await swipeDown(500, 200);
+    await pause(1500);
+
+    await tap(page.getByText(recipeTitle('bolognese', lang), {exact: true}));
+    await page.getByTestId('guided-cooking-button').waitFor();
+    await pause(1500);
+    for (let photo = 1; photo < 3; photo++) {
+      await swipeLeft(height * 0.2);
+      await pause(900);
+    }
+    await scrollTo(page.getByTestId('nutrition-row'));
+    await pause(1800);
+
+    await tap(page.getByTestId('guided-cooking-button'));
+    await pause(2000);
+    for (let step = 1; step < 3; step++) {
+      await tap(page.getByRole('button', {name: labels.next}));
+      await pause(1800);
+    }
+    await back();
+    await pause(1200);
+
+    await scrollTo(page.getByRole('button', {name: labels.addToList}));
+    await pause(700);
+    await tap(page.getByRole('button', {name: labels.addToList}));
+    await pause(2000);
+    await tap(page.getByRole('button', {name: labels.addItems}));
+    await pause(1500);
+    await back();
+    await pause(900);
+
+    await tap(page.getByText(labels.shoppingTab, {exact: true}));
+    await pause(1800);
+    // In the order of their aisles, top to bottom.
+    for (const item of ['onion', 'ground beef', 'spaghetti']) {
+      const tile = page.getByLabel(new RegExp(`^${item}\\b`, 'i'));
+      await scrollTo(tile);
+      await tap(tile);
+      await pause(900);
+    }
+    await pause(900);
+
+    await tap(page.getByText(labels.weekplanTab, {exact: true}));
+    await pause(2000);
+    await swipeUp(220, 260);
+    await pause(1600);
+    await swipeUp(220, 260);
+    await pause(1600);
+    await swipeDown(300, 260);
+    await pause(2500);
+  },
+};
 
 export const labelsFor = (lang) => LABELS[lang];
