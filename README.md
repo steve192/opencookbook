@@ -1,111 +1,88 @@
-## <center>OpenCookbook</center>
-<center>Your personal recipe collection, meal planner and cooking guide.</center>
+<h1 align="center">CookPal</h1>
+<p align="center">Your personal recipe book, with a week plan and a shopping list.</p>
 
------
-OpenCookbook is an opensource cloud native application to manage your personal recipes and to support you with many features all around cooking.
-It also supports importing from various cooking sites on the internet.
+<p align="center">
+  <img alt="CookPal in use: scrolling through recipes, opening one with its photos and nutrition, cooking it step by step, putting it on the shopping list and ticking items off, then the week plan" src="assets/demo.webp" width="300"/>
+</p>
 
-[<img alt='Get it on Google Play' width=323 height=125 src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'/>](https://play.google.com/store/apps/details?id=com.sterul.opencookbook&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1)
+The recipes you love from around the web, grandma's recipe cards and the family classics that only live in someone's head: CookPal keeps them all in one place. Plan your week with them, get the shopping list that goes with it, and cook step by step.
 
+CookPal is free and open source. Use it on [cookpal.io](https://cookpal.io) or host it on your own server.
 
-## Features
-![dsd](assets/cookpal-video4.gif )
-### My Recipes
-The base feature. A way to manage your recipes, search for recipes, organize your recipes in various groups.
+[<img alt="Get it on Google Play" width=240 src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"/>](https://play.google.com/store/apps/details?id=com.sterul.opencookbook)
 
-Every recipe has ingredients and preparation steps. Besides your recipe, they are used to estimate the calories and nutrients of your recipe.
+## What CookPal does
 
-### Recipe Import
-Recipes can be imported from various recipe websites to have all your favorite recipes in one place. Share a page, an Instagram post or a recipe text from any app on Android to CookPal, or paste a link or text on the import screen. Instagram captions and texts open as a draft you check before saving.
-### Weekplan
-No more indecision about what to cook today. Plan your meals in advance and let CookPal support your selections.
+**Collect your recipes.** Paste a link and CookPal takes over the ingredients, steps and pictures. On Android, CookPal is in the share menu of every app, so a recipe page, an Instagram post or a recipe text is one tap away. Write down your own recipes too, sort them into groups and find them again with the search.
 
-### Guided cooking
-What ingredients need to go in next? CookPal will tell you.
+**Digitize your cookbooks (experimental).** Take a photo of a cookbook page, and CookPal reads the recipe for you to check and save.
 
-## Installation
-OpenCookbook is designed to run without extensive preparation and installation. All you need is a docker or kubernetes environment and you are good to go.
+**Cook with what you have (experimental).** Take a photo of your fridge or pantry, and CookPal suggests recipes from your own collection that go with it.
 
-### Installation with docker compose
+**Plan your week.** Put recipes on the days and meals you want, including leftovers and meals without a recipe. Or let CookPal suggest a whole week from your recipes, with the diet, calories and effort you choose.
 
-1. Download this git repository
+**Shop with one list.** Add a week or a single recipe to your shopping list, sorted by supermarket aisle. The list works offline in the shop, and you can hand it over to the Bring! app.
+
+**Cook step by step.** Guided cooking shows the step you are on, the ingredients it needs and its timers. Servings scale to the number of people at the table, and the screen stays on.
+
+**Share the kitchen.** A household shares one recipe book, week plan and shopping list. A single recipe can be shared by link, and anyone can read it without an account.
+
+**Know what's in it.** CookPal estimates calories and nutrients per serving from the ingredients.
+
+**Handy kitchen tools.** Pizza and bread dough, yeast and oven conversions, food for a party, coffee and tea, and what is in season.
+
+<p align="center">
+  <img alt="A recipe with its ingredients" src="assets/recipe-detail.webp" width="180"/>
+  <img alt="The week plan" src="assets/weekplan.webp" width="180"/>
+  <img alt="The shopping list, sorted by aisle" src="assets/shopping-list.webp" width="180"/>
+  <img alt="Guided cooking with a running timer" src="assets/guided-cooking.webp" width="180"/>
+</p>
+
+## Get the app
+
+- **On the web:** sign up for free on [cookpal.io](https://cookpal.io). The web app can be added to the home screen of an iPhone, an iPad or an Android phone, and installed on the desktop.
+- **On Android:** from [Google Play](https://play.google.com/store/apps/details?id=com.sterul.opencookbook), or as an APK from the [releases](https://github.com/steve192/opencookbook-frontend/releases/latest).
+
+Your recipes, week plan and shopping list stay readable offline.
+
+## Host it yourself
+
+CookPal runs with Docker Compose. You need a server with Docker, and for public use a domain with a reverse proxy for HTTPS.
+
 ```
 git clone https://github.com/steve192/opencookbook
 cd opencookbook/compose
 ```
 
-2. Edit the environment variables in the ```.env``` file to your personal needs.
+Edit `.env`: change `DB_PASSWORD` and set `INSTANCE_URL` to the public address of your installation. Every other setting is explained right there. Then start CookPal:
 
-❗ IMPORTANT ❗ at least change `DB_PASSWORD` or your installation will be vulnerable, and set `INSTANCE_URL` to the public address of your installation without `/app` (e.g. `https://cookbook.example.com` or `http://<server>:3009`). Invitation and password reset links and all mails are built from it.
-
-3. Start docker-compose
 ```
 docker compose up -d
 ```
 
-The app is served at `/app`. `/` opens the app as well, unless `LANDING_ENABLED` shows the CookPal project page there. The legal texts the app shows (`terms.html`, `privacy.html`, `imprint.html`) go into `compose/legal`, see the README there.
+Open `/admin` straight away: whoever gets there first becomes the administrator. The admin panel takes you through the rest of the setup.
 
-### Behind your own reverse proxy
+The [self-hosting guide](https://cookpal.io/self-hosting/) covers the reverse proxy, mail, the legal texts, updates and backups. The Android app connects to your server once you enter its address in the login settings.
 
-CookPal counts sign-in attempts per visitor, so it needs to know how many reverse proxies sit in front of it: set `PROXY_HOPS` in `.env`. The visitor's address is then read that many places from the right of `X-Forwarded-For`, where only your proxies wrote; anything a visitor sends themselves is ignored.
+Reading recipes and ingredients from photos needs a separate service. It is still an experiment and not available for self-hosting yet, so these two features are only on cookpal.io for now.
 
-| Setup | `PROXY_HOPS` |
+## How it is built
+
+| Repository | What it is |
 |---|---|
-| Nothing in front, `httpPort` is reached from the internet | `0` |
-| One reverse proxy for HTTPS (Traefik, Caddy, Nginx Proxy Manager), the default | `1` |
-| Cloudflare or another CDN in front of that reverse proxy | `2` |
+| [opencookbook](https://github.com/steve192/opencookbook) | This one: the Docker Compose setup, and the tool that takes the screenshots for the store, the website and this README |
+| [opencookbook-frontend](https://github.com/steve192/opencookbook-frontend) <br/> <img src="https://shields.io/github/v/release/steve192/opencookbook-frontend?display_name=tag&sort=semver&label=frontend&logo=github"/> | The app for Android and the web, built with React Native, and the cookpal.io website |
+| [opencookbook-apiserver](https://github.com/steve192/opencookbook-apiserver) <br/> <img src="https://shields.io/github/v/release/steve192/opencookbook-apiserver?display_name=tag&sort=semver&label=apiserver&logo=github"/> | The server, built with Spring Boot, including the admin panel. Its API is documented on [cookpal.io/api-docs](https://cookpal.io/api-docs) |
+| [opencookbook-proxy](https://github.com/steve192/opencookbook-proxy) <br/> <img src="https://shields.io/github/v/release/steve192/opencookbook-proxy?display_name=tag&sort=semver&label=proxy&logo=github"/> | The nginx proxy in front of the app and the server |
+| [recipe-scrapers-webservice](https://github.com/steve192/recipe-scrapers-webservice) | The service that reads recipes from websites |
+| [cookpal-home-assistant](https://github.com/steve192/cookpal-home-assistant) | Your CookPal shopping lists as Home Assistant to-do lists |
 
+Found a bug or have an idea? [Open an issue](https://github.com/steve192/opencookbook/issues).
 
-### First start
+## Why CookPal exists
 
-Right after the first start, open `https://<your domain>/admin`, or `http://<server>:3009/admin` while you have no domain yet. Until the setup is done, whoever gets there first becomes the administrator, so do this immediately.
+I like to cook in my free time, and I like a meal to taste the same every time I cook it. So I cook from recipes with exact ingredients and instructions: family recipes, and recipes from all kinds of cooking sites.
 
-1. Create the admin account.
-2. Check the instance overview. It shows how your installation is configured and whether the mail server, the recipe import and the scan service work.
-3. Choose the registration mode: *Open* lets anyone create an account, *Invitation only* admits only people with an invitation link.
-4. Invite people under Invitations: create a link and send it to them. A link works once and expires after 1, 7 or 30 days. The person opening it picks an email address and a password.
+My problem was always getting them into one place, without having to visit lots of different sites.
 
-The app stays closed until the setup is done.
-
-Mail is optional and needs `SMTP_*` in the `.env` besides `INSTANCE_URL`. Without it, open signups stay locked until an admin activates them in the admin panel, and invitation and password reset links are not mailed but handed over from the admin panel. With it, accounts confirm themselves by mail, and links can be mailed as well.
-
-### Updating
-
-```
-docker compose pull && docker compose up -d
-```
-
-### Installation on kubernetes
-TODO
-
-## Roadmap
-- Complete management of recipes (create, search, manage)🚧
-- Mealplanning in advance (manual)✔️
-- Mealplanning in advance (automatic suggestions)🚧
-- Automatic calculation of calories🚧
-- Advanced guided cooking (hands-free etc.)🚧
-- And of course all your suggestions :)
-
-## Structure
-This project is structured into different modules
-### opencookbook (this repo)
-A repository containing an overview on the whole project. It contains general documentation, installation instructions and deployment configs such as docker-compose and kubernetes deployments
-### [opencookbook-frontend](https://github.com/steve192/opencookbook-frontend)
-<img src="https://shields.io/github/v/release/steve192/opencookbook-frontend?display_name=tag&sort=semver&label=frontend&logo=github"/>\
-The frontend for opencookbook.
-### [opencookbook-apiserver](https://github.com/steve192/opencookbook-apiserver)
-<img src="https://shields.io/github/v/release/steve192/opencookbook-apiserver?display_name=tag&sort=semver&label=apiserver&logo=github"/>\
-The the backend/apiserver for opencookbook.
-API documentation is available here: https://cookpal.io/api-docs
-### [opencookbook-proxy](https://github.com/steve192/opencookbook-proxy)
-<img src="https://shields.io/github/v/release/steve192/opencookbook-proxy?display_name=tag&sort=semver&label=proxy&logo=github"/>\
-A proxy wiring up the frontend and apiserver. Basically nginx with routes configured (route /api to apiserver and the rest to frontend)
-## Motivation
-Since i like to cook in my free time and i am a person who likes to get the same taste every time i cook the same meal, i use a variety of recipes with exact instructions and ingredients. i use either family recipes or recipes from the various cooking sites on the internet.
-
-My problem has always been to be able to put them all in one place without having to go to many different sites.
-
-
-On the other hand, I am a software developer who likes to try new technologies from time to time. This time my goal was to build a scalable cloud native application. This is how opencookbook came into being.
-
-
+On the other hand, I am a software developer who likes to try new technologies from time to time. This time my goal was to build a scalable cloud native application. That is how CookPal, first called OpenCookbook, came into being.

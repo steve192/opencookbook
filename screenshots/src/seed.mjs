@@ -126,10 +126,13 @@ const seedRecipes = async (api, photosDir) => {
   }
   const ids = {};
   for (const recipe of recipesIn(api.lang)) {
-    const uuid = await uploadPhoto(api, photosDir, recipe.photo);
+    const images = [];
+    for (const photo of recipe.photos) {
+      images.push({uuid: await uploadPhoto(api, photosDir, photo)});
+    }
     const created = await api.post('/recipes', {
       ...recipe.body,
-      images: [{uuid}],
+      images,
       recipeGroups: recipe.groups.map((key) => ({id: groups[key].id})),
     });
     ids[recipe.key] = created.id;

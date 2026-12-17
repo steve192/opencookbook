@@ -1,6 +1,7 @@
 # Store screenshots
 
-Takes the Google Play and landing page screenshots of CookPal automatically, in English and German.
+Takes the Google Play and landing page screenshots of CookPal automatically, in English and German,
+and records the animation at the top of the project README.
 It starts the published app images with an empty database, fills a demo account with sample recipes,
 a week plan and a shopping list, and photographs the web app in a phone-sized browser, and the kitchen
 tools in a desktop-sized one too.
@@ -40,6 +41,7 @@ also taken on the desktop.
 ./run.sh --lang de --only weekplan,shopping-list
 ./run.sh --tag local --no-pull            # images built locally: nothing is pulled
 ./run.sh --landing-out ../../opencookbook-frontend/landing   # see "Screenshots for the landing page"
+./run.sh --readme                         # see "Pictures for the README"
 ./run.sh --keep                           # leave the apps running for the next run; stop with ./run.sh down
 ```
 
@@ -68,11 +70,30 @@ a run that leaves them out with `--only` does not render it.
 The directory must be the landing project (it has an `astro.config.mjs`); anything else is refused
 before the run starts.
 
+## Pictures for the README
+
+The English run also records `readme-demo`: a walk through the app on the phone. It scrolls the recipe list,
+opens a recipe, swipes through its photos down to the nutrition, cooks two steps, puts the recipe on the
+shopping list, ticks a few items off and ends on the week plan. It is written as an animated
+WebP to `out/readme/demo.webp`, next to four of the English phone shots in README size (`recipe-detail`,
+`weekplan`, `shopping-list`, `guided-cooking`). `--readme` copies them into this project's `assets` folder,
+where the README shows them:
+
+```sh
+./run.sh --readme --lang en --only recipe-detail,weekplan,shopping-list,guided-cooking,readme-demo
+```
+
+The walk itself is `README_DEMO` in `src/shots.mjs`. Taps and swipes are real touch gestures, so lists keep
+moving after the finger lifts, and a dot shows where the finger is, like Android's "Show taps". The pauses in
+between set the pace. The browser sends a frame whenever the
+screen changes; `src/recording.mjs` turns them into the animation at their original timing.
+
 ## Changing things
 
 - Screens and how they are set up: `src/shots.mjs`. The few button texts a shot clicks are in
   `LABELS` there and have to follow the app's `en.json` and `de.json`.
-- Recipes, groups, week plan, shopping list and the scanned page: `src/sample-data.mjs`.
+- Recipes, groups, week plan, shopping list and the scanned page: `src/sample-data.mjs`. A recipe can have
+  several photos; the bolognese has three, for the README animation to swipe through.
 - Screen sizes, more devices (such as tablets), and light or dark mode: `DEVICES` and `COLOR_SCHEME` in
   `src/take-screenshots.mjs`. Which devices a shot is taken on: its `devices` in `src/shots.mjs`.
 

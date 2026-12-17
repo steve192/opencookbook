@@ -3,9 +3,10 @@
 # pulled and started, and a Playwright container seeds them and takes the pictures.
 #
 #   ./run.sh [--tag TAG] [--apiserver-tag TAG] [--frontend-tag TAG] [--no-pull] [--keep]
-#            [--landing-out DIR] [--lang de] [--only weekplan]
+#            [--landing-out DIR] [--readme] [--lang de] [--only weekplan]
 #   --no-pull                uses the images as they are, for ones built locally (--tag local)
 #   --landing-out DIR        copies the landing page pictures and banners into the landing project at DIR
+#   --readme                 copies the README animation and pictures into this project's assets folder
 #   ./run.sh down            stops a stack that --keep left running
 #   ./run.sh fetch-photos    downloads the photos listed in src/photos.json again
 set -euo pipefail
@@ -21,6 +22,7 @@ HOST_GID="$(id -g)"
 keep=false
 pull=true
 landing_out=""
+readme=false
 runner_args=()
 
 case "${1:-}" in
@@ -42,7 +44,8 @@ while [[ $# -gt 0 ]]; do
     --no-pull) pull=false; shift ;;
     --keep) keep=true; shift ;;
     --landing-out) landing_out="$2"; shift 2 ;;
-    -h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit ;;
+    --readme) readme=true; shift ;;
+    -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit ;;
     # Everything else is for the screenshot script, such as --lang and --only.
     *) runner_args+=("$1"); shift ;;
   esac
@@ -84,5 +87,9 @@ docker compose run --rm --build runner ${runner_args[@]+"${runner_args[@]}"}
 if [[ -n "$landing_out" ]]; then
   cp -R out/landing/. "$landing_out/"
   echo "Landing page pictures are in $landing_out"
+fi
+if [[ "$readme" == true ]]; then
+  cp -R out/readme/. ../assets/
+  echo "README pictures are in $(cd ../assets && pwd)"
 fi
 echo "Screenshots are in $(pwd)/out"
