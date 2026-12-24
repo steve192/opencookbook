@@ -1,6 +1,6 @@
 # Store screenshots
 
-Takes the Google Play and landing page screenshots of CookPal automatically, in English and German,
+Takes the Google Play and landing page screenshots of CookPal automatically, in English, German and French,
 and records the animation at the top of the project README.
 It starts the published app images with an empty database, fills a demo account with sample recipes,
 a week plan and a shopping list, and photographs the web app in a phone-sized browser, and the kitchen
@@ -91,7 +91,7 @@ screen changes; `src/recording.mjs` turns them into the animation at their origi
 ## Changing things
 
 - Screens and how they are set up: `src/shots.mjs`. The few button texts a shot clicks are in
-  `LABELS` there and have to follow the app's `en.json` and `de.json`.
+  `LABELS` there and have to follow the app's language files.
 - Recipes, groups, week plan, shopping list and the scanned page: `src/sample-data.mjs`. A recipe can have
   several photos; the bolognese has three, for the README animation to swipe through.
 - Screen sizes, more devices (such as tablets), and light or dark mode: `DEVICES` and `COLOR_SCHEME` in
