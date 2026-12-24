@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 const TAGLINES = {
   en: 'Your personal recipe book, with week plan and shopping list',
   de: 'Dein persönliches Rezeptbuch, mit Wochenplan und Einkaufsliste',
+  fr: 'Ton livre de recettes personnel, avec plan de la semaine et liste de courses',
 };
 
 const WIDTH = 1200;

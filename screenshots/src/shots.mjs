@@ -6,9 +6,9 @@
 
 import path from 'node:path';
 import {flick, touch} from './recording.mjs';
-import {IMPORT_URL, recipeTitle} from './sample-data.mjs';
+import {IMPORT_URL, recipeTitle, shoppingIn} from './sample-data.mjs';
 
-// The few texts a shot has to find on screen, from the app's en.json and de.json.
+// The few texts a shot has to find on screen, from the app's language files.
 const LABELS = {
   en: {choosePhoto: 'Choose a photo', cookFromPhoto: 'Cook from a photo (experimental)', startTimer: 'Start', longTimer: '45 minutes',
     tickedIngredient: 'chopped tomatoes', weekplanTab: 'Week plan', shoppingTab: 'Shopping', next: 'Next',
@@ -16,6 +16,9 @@ const LABELS = {
   de: {choosePhoto: 'Foto auswählen', cookFromPhoto: 'Kochen per Foto (experimentell)', startTimer: 'Start', longTimer: '45 Minuten',
     tickedIngredient: 'gehackte Tomaten', weekplanTab: 'Wochenplan', shoppingTab: 'Einkaufen', next: 'Weiter',
     addToList: 'Auf die Einkaufsliste', addItems: /^\d+ Artikel hinzufügen$/},
+  fr: {choosePhoto: 'Choisir une photo', cookFromPhoto: 'Cuisiner à partir d’une photo (expérimental)', startTimer: 'Démarrer', longTimer: '45 minutes',
+    tickedIngredient: 'tomates concassées', weekplanTab: 'Plan de la semaine', shoppingTab: 'Courses', next: 'Suivant',
+    addToList: 'Ajouter à la liste de courses', addItems: /^Ajouter \d+ articles?$/},
 };
 
 // What the vision model named on the ingredients photo, as the server matches it to the demo
@@ -23,6 +26,7 @@ const LABELS = {
 const RECOGNISED = {
   en: ['garlic', 'onion', 'potatoes', 'coriander'],
   de: ['Knoblauch', 'Zwiebel', 'Kartoffeln', 'Koriander'],
+  fr: ['ail', 'oignon', 'pommes de terre', 'coriandre'],
 };
 
 /**
@@ -86,7 +90,12 @@ const STORE_SHOTS = [
   },
   {
     name: 'shopping-list',
-    open: async ({go}) => go('shopping'),
+    open: async ({page, go, lang}) => {
+      await go('shopping');
+      // The list syncs after the page has settled, and its tiles grow in.
+      await page.getByText(shoppingIn(lang)[0].name, {exact: true}).filter({visible: true}).first().waitFor();
+      await page.waitForTimeout(800);
+    },
   },
   {
     name: 'guided-cooking',

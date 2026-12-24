@@ -1,7 +1,7 @@
 /**
  * Seeds a demo account per language and takes the store screenshots of the web app. Runs in the
  * runner container that run.sh starts, which sets COOKPAL_WEB_URL and COOKPAL_API_URL and passes
- * on --lang en,de and --only recipe-list,weekplan.
+ * on --lang en,de,fr and --only recipe-list,weekplan.
  */
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -37,7 +37,7 @@ const DEVICES = [
     context: {viewport: {width: 1120, height: 700}, deviceScaleFactor: 2}},
 ];
 
-const LOCALES = {en: 'en-US', de: 'de-DE'};
+const LOCALES = {en: 'en-US', de: 'de-DE', fr: 'fr-FR'};
 
 // The landing page gets every shot as a WebP file, named without its number, and the banner. They
 // are laid out like the landing project, so that run.sh can copy them over as they are.

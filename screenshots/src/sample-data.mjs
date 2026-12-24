@@ -3,47 +3,47 @@
  * so it is free to use anywhere; the photos are CC0, see assets/photos/CREDITS.md.
  */
 
-export const LANGUAGES = ['en', 'de'];
+export const LANGUAGES = ['en', 'de', 'fr'];
 
 const UNITS = {
-  g: {en: 'g', de: 'g'},
-  kg: {en: 'kg', de: 'kg'},
-  ml: {en: 'ml', de: 'ml'},
-  l: {en: 'l', de: 'Liter'},
-  tbsp: {en: 'tbsp', de: 'EL'},
-  tsp: {en: 'tsp', de: 'TL'},
-  clove: {en: 'cloves', de: 'Zehe/n'},
-  can: {en: 'can', de: 'Dose'},
-  pinch: {en: 'pinch', de: 'Prise(n)'},
-  bunch: {en: 'bunch', de: 'Bund'},
-  piece: {en: '', de: ''},
+  g: {en: 'g', de: 'g', fr: 'g'},
+  kg: {en: 'kg', de: 'kg', fr: 'kg'},
+  ml: {en: 'ml', de: 'ml', fr: 'ml'},
+  l: {en: 'l', de: 'Liter', fr: 'l'},
+  tbsp: {en: 'tbsp', de: 'EL', fr: 'c. à soupe'},
+  tsp: {en: 'tsp', de: 'TL', fr: 'c. à café'},
+  clove: {en: 'cloves', de: 'Zehe/n', fr: 'gousses'},
+  can: {en: 'can', de: 'Dose', fr: 'boîte'},
+  pinch: {en: 'pinch', de: 'Prise(n)', fr: 'pincée'},
+  bunch: {en: 'bunch', de: 'Bund', fr: 'botte'},
+  piece: {en: '', de: '', fr: ''},
 };
 
 // Few on purpose: the list shows a group as one tile, and the photos of loose recipes sell better.
 export const GROUPS = {
-  quick: {en: 'Quick & easy', de: 'Schnell & einfach'},
-  baking: {en: 'Baking & sweets', de: 'Backen & Süßes'},
+  quick: {en: 'Quick & easy', de: 'Schnell & einfach', fr: 'Rapide et facile'},
+  baking: {en: 'Baking & sweets', de: 'Backen & Süßes', fr: 'Pâtisserie et douceurs'},
 };
 
-// [amount, unit, english name, german name]
+// [amount, unit, name in each of LANGUAGES]
 const RECIPES = [
   {
     key: 'bolognese', photos: ['bolognese', 'bolognese2', 'bolognese3'], servings: 4, preparationTime: 20, totalTime: 70,
     recipeType: 'MEAT', mealTypes: ['LUNCH', 'DINNER'], groups: [],
-    title: {en: 'Spaghetti Bolognese', de: 'Spaghetti Bolognese'},
+    title: {en: 'Spaghetti Bolognese', de: 'Spaghetti Bolognese', fr: 'Spaghetti bolognaise'},
     ingredients: [
-      [400, 'g', 'spaghetti', 'Spaghetti'],
-      [500, 'g', 'ground beef', 'Rinderhackfleisch'],
-      [1, 'piece', 'onion', 'Zwiebel'],
-      [1, 'piece', 'carrot', 'Karotte'],
-      [2, 'clove', 'garlic', 'Knoblauch'],
-      [1, 'can', 'chopped tomatoes', 'gehackte Tomaten'],
-      [2, 'tbsp', 'tomato paste', 'Tomatenmark'],
-      [150, 'ml', 'red wine', 'Rotwein'],
-      [2, 'tbsp', 'olive oil', 'Olivenöl'],
-      [1, 'tsp', 'oregano', 'Oregano'],
-      [1, 'bunch', 'basil', 'Basilikum'],
-      [50, 'g', 'parmesan', 'Parmesan'],
+      [400, 'g', 'spaghetti', 'Spaghetti', 'spaghetti'],
+      [500, 'g', 'ground beef', 'Rinderhackfleisch', 'bœuf haché'],
+      [1, 'piece', 'onion', 'Zwiebel', 'oignon'],
+      [1, 'piece', 'carrot', 'Karotte', 'carotte'],
+      [2, 'clove', 'garlic', 'Knoblauch', 'ail'],
+      [1, 'can', 'chopped tomatoes', 'gehackte Tomaten', 'tomates concassées'],
+      [2, 'tbsp', 'tomato paste', 'Tomatenmark', 'concentré de tomates'],
+      [150, 'ml', 'red wine', 'Rotwein', 'vin rouge'],
+      [2, 'tbsp', 'olive oil', 'Olivenöl', 'huile d’olive'],
+      [1, 'tsp', 'oregano', 'Oregano', 'origan'],
+      [1, 'bunch', 'basil', 'Basilikum', 'basilic'],
+      [50, 'g', 'parmesan', 'Parmesan', 'parmesan'],
     ],
     steps: {
       en: [
@@ -62,23 +62,31 @@ const RECIPES = [
         'Die Spaghetti in reichlich Salzwasser 9 Minuten al dente kochen.',
         'Die Spaghetti mit der Soße vermengen und mit frisch geriebenem Parmesan servieren.',
       ],
+      fr: [
+        'Couper finement l’oignon et la carotte en dés, hacher l’ail.',
+        'Chauffer l’huile d’olive dans une grande cocotte et faire revenir le bœuf haché 8 minutes, jusqu’à ce qu’il soit bien émietté.',
+        'Ajouter l’oignon, la carotte et l’ail et les faire suer 5 minutes. Incorporer le concentré de tomates.',
+        'Déglacer au vin rouge, puis ajouter les tomates concassées et l’origan. Laisser mijoter doucement 45 minutes et ajouter le basilic 5 minutes avant la fin.',
+        'Cuire les spaghetti 9 minutes dans un grand volume d’eau salée, jusqu’à ce qu’ils soient al dente.',
+        'Mélanger les spaghetti à la sauce et servir avec du parmesan fraîchement râpé.',
+      ],
     },
   },
   {
     key: 'shakshuka', photos: ['shakshuka'], servings: 2, preparationTime: 10, totalTime: 30,
     recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'LUNCH'], groups: ['quick'],
-    title: {en: 'Shakshuka with feta', de: 'Shakshuka mit Feta'},
+    title: {en: 'Shakshuka with feta', de: 'Shakshuka mit Feta', fr: 'Chakchouka à la feta'},
     ingredients: [
-      [4, 'piece', 'eggs', 'Eier'],
-      [400, 'g', 'chopped tomatoes', 'gehackte Tomaten'],
-      [1, 'piece', 'red bell pepper', 'rote Paprika'],
-      [1, 'piece', 'onion', 'Zwiebel'],
-      [2, 'clove', 'garlic', 'Knoblauch'],
-      [1, 'tsp', 'cumin', 'Kreuzkümmel'],
-      [1, 'tsp', 'paprika powder', 'Paprikapulver'],
-      [80, 'g', 'feta', 'Feta'],
-      [2, 'tbsp', 'olive oil', 'Olivenöl'],
-      [1, 'bunch', 'parsley', 'Petersilie'],
+      [4, 'piece', 'eggs', 'Eier', 'œufs'],
+      [400, 'g', 'chopped tomatoes', 'gehackte Tomaten', 'tomates concassées'],
+      [1, 'piece', 'red bell pepper', 'rote Paprika', 'poivron rouge'],
+      [1, 'piece', 'onion', 'Zwiebel', 'oignon'],
+      [2, 'clove', 'garlic', 'Knoblauch', 'ail'],
+      [1, 'tsp', 'cumin', 'Kreuzkümmel', 'cumin'],
+      [1, 'tsp', 'paprika powder', 'Paprikapulver', 'paprika'],
+      [80, 'g', 'feta', 'Feta', 'feta'],
+      [2, 'tbsp', 'olive oil', 'Olivenöl', 'huile d’olive'],
+      [1, 'bunch', 'parsley', 'Petersilie', 'persil'],
     ],
     steps: {
       en: [
@@ -95,21 +103,28 @@ const RECIPES = [
         'Vier Mulden formen, die Eier hineinschlagen und abdecken. 6 Minuten garen, bis das Eiweiß gestockt ist.',
         'Den Feta darüberbröseln, mit Petersilie bestreuen und direkt in der Pfanne servieren.',
       ],
+      fr: [
+        'Couper l’oignon et le poivron rouge en dés, émincer l’ail.',
+        'Les faire revenir 6 minutes dans l’huile d’olive, puis ajouter le cumin et le paprika.',
+        'Ajouter les tomates concassées et laisser réduire 10 minutes.',
+        'Creuser quatre puits, y casser les œufs et couvrir. Cuire 6 minutes, jusqu’à ce que les blancs soient pris.',
+        'Émietter la feta par-dessus, parsemer de persil et servir directement dans la poêle.',
+      ],
     },
   },
   {
     key: 'pancakes', photos: ['pancakes'], servings: 4, preparationTime: 10, totalTime: 25,
     recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST'], groups: ['quick', 'baking'],
-    title: {en: 'Fluffy pancakes with berries', de: 'Fluffige Pancakes mit Beeren'},
+    title: {en: 'Fluffy pancakes with berries', de: 'Fluffige Pancakes mit Beeren', fr: 'Pancakes moelleux aux fruits rouges'},
     ingredients: [
-      [250, 'g', 'flour', 'Mehl'],
-      [300, 'ml', 'milk', 'Milch'],
-      [2, 'piece', 'eggs', 'Eier'],
-      [2, 'tbsp', 'sugar', 'Zucker'],
-      [2, 'tsp', 'baking powder', 'Backpulver'],
-      [30, 'g', 'butter', 'Butter'],
-      [200, 'g', 'mixed berries', 'gemischte Beeren'],
-      [3, 'tbsp', 'maple syrup', 'Ahornsirup'],
+      [250, 'g', 'flour', 'Mehl', 'farine'],
+      [300, 'ml', 'milk', 'Milch', 'lait'],
+      [2, 'piece', 'eggs', 'Eier', 'œufs'],
+      [2, 'tbsp', 'sugar', 'Zucker', 'sucre'],
+      [2, 'tsp', 'baking powder', 'Backpulver', 'levure chimique'],
+      [30, 'g', 'butter', 'Butter', 'beurre'],
+      [200, 'g', 'mixed berries', 'gemischte Beeren', 'fruits rouges'],
+      [3, 'tbsp', 'maple syrup', 'Ahornsirup', 'sirop d’érable'],
     ],
     steps: {
       en: [
@@ -124,20 +139,26 @@ const RECIPES = [
         'Kleine Pancakes in einer heißen Pfanne je Seite 2 Minuten goldbraun backen.',
         'Stapeln und mit den Beeren und Ahornsirup servieren.',
       ],
+      fr: [
+        'Mélanger la farine, le sucre et la levure. Ajouter le lait, les œufs et le beurre fondu et fouetter jusqu’à obtenir une pâte lisse.',
+        'Laisser reposer la pâte 10 minutes.',
+        'Cuire de petits pancakes dans une poêle bien chaude, 2 minutes de chaque côté, jusqu’à ce qu’ils soient dorés.',
+        'Les empiler et garnir de fruits rouges et de sirop d’érable.',
+      ],
     },
   },
   {
     key: 'pumpkinSoup', photos: ['pumpkinSoup'], servings: 4, preparationTime: 15, totalTime: 40,
     recipeType: 'VEGAN', mealTypes: ['LUNCH', 'DINNER'], groups: [],
-    title: {en: 'Creamy pumpkin soup', de: 'Cremige Kürbissuppe'},
+    title: {en: 'Creamy pumpkin soup', de: 'Cremige Kürbissuppe', fr: 'Velouté de potimarron'},
     ingredients: [
-      [1, 'kg', 'hokkaido pumpkin', 'Hokkaido-Kürbis'],
-      [1, 'piece', 'onion', 'Zwiebel'],
-      [20, 'g', 'ginger', 'Ingwer'],
-      [800, 'ml', 'vegetable stock', 'Gemüsebrühe'],
-      [200, 'ml', 'coconut milk', 'Kokosmilch'],
-      [2, 'tbsp', 'pumpkin seeds', 'Kürbiskerne'],
-      [1, 'tbsp', 'olive oil', 'Olivenöl'],
+      [1, 'kg', 'hokkaido pumpkin', 'Hokkaido-Kürbis', 'potimarron'],
+      [1, 'piece', 'onion', 'Zwiebel', 'oignon'],
+      [20, 'g', 'ginger', 'Ingwer', 'gingembre'],
+      [800, 'ml', 'vegetable stock', 'Gemüsebrühe', 'bouillon de légumes'],
+      [200, 'ml', 'coconut milk', 'Kokosmilch', 'lait de coco'],
+      [2, 'tbsp', 'pumpkin seeds', 'Kürbiskerne', 'graines de courge'],
+      [1, 'tbsp', 'olive oil', 'Olivenöl', 'huile d’olive'],
     ],
     steps: {
       en: [
@@ -152,22 +173,28 @@ const RECIPES = [
         '20 Minuten köcheln lassen, bis der Kürbis weich ist.',
         'Die Kokosmilch dazugeben, fein pürieren und abschmecken. Mit gerösteten Kürbiskernen servieren.',
       ],
+      fr: [
+        'Couper le potimarron en dés avec sa peau, hacher l’oignon et râper le gingembre.',
+        'Faire suer le tout 5 minutes dans l’huile d’olive, puis verser le bouillon de légumes.',
+        'Laisser mijoter 20 minutes, jusqu’à ce que le potimarron soit tendre.',
+        'Ajouter le lait de coco, mixer finement et assaisonner. Servir avec des graines de courge grillées.',
+      ],
     },
   },
   {
     key: 'chickenCurry', photos: ['chickenCurry'], servings: 4, preparationTime: 20, totalTime: 45,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
-    title: {en: 'Chicken curry', de: 'Hähnchen-Curry'},
+    title: {en: 'Chicken curry', de: 'Hähnchen-Curry', fr: 'Curry de poulet'},
     ingredients: [
-      [600, 'g', 'chicken breast', 'Hähnchenbrust'],
-      [400, 'ml', 'coconut milk', 'Kokosmilch'],
-      [1, 'can', 'chopped tomatoes', 'gehackte Tomaten'],
-      [2, 'piece', 'onions', 'Zwiebeln'],
-      [3, 'clove', 'garlic', 'Knoblauch'],
-      [20, 'g', 'ginger', 'Ingwer'],
-      [2, 'tbsp', 'curry powder', 'Currypulver'],
-      [250, 'g', 'basmati rice', 'Basmatireis'],
-      [1, 'bunch', 'coriander', 'Koriander'],
+      [600, 'g', 'chicken breast', 'Hähnchenbrust', 'blanc de poulet'],
+      [400, 'ml', 'coconut milk', 'Kokosmilch', 'lait de coco'],
+      [1, 'can', 'chopped tomatoes', 'gehackte Tomaten', 'tomates concassées'],
+      [2, 'piece', 'onions', 'Zwiebeln', 'oignons'],
+      [3, 'clove', 'garlic', 'Knoblauch', 'ail'],
+      [20, 'g', 'ginger', 'Ingwer', 'gingembre'],
+      [2, 'tbsp', 'curry powder', 'Currypulver', 'curry en poudre'],
+      [250, 'g', 'basmati rice', 'Basmatireis', 'riz basmati'],
+      [1, 'bunch', 'coriander', 'Koriander', 'coriandre'],
     ],
     steps: {
       en: [
@@ -184,20 +211,27 @@ const RECIPES = [
         'Kokosmilch und gehackte Tomaten dazugießen und 20 Minuten köcheln lassen.',
         'Inzwischen den Basmatireis kochen. Das Curry mit Reis und frischem Koriander servieren.',
       ],
+      fr: [
+        'Couper le blanc de poulet en morceaux. Hacher les oignons, l’ail et le gingembre.',
+        'Faire revenir les oignons 5 minutes, ajouter l’ail, le gingembre et le curry et faire griller brièvement.',
+        'Ajouter le poulet et le faire dorer de tous les côtés.',
+        'Verser le lait de coco et les tomates concassées et laisser mijoter 20 minutes.',
+        'Pendant ce temps, cuire le riz basmati. Servir le curry avec le riz et de la coriandre fraîche.',
+      ],
     },
   },
   {
     key: 'greekSalad', photos: ['greekSalad'], servings: 2, preparationTime: 15, totalTime: 15,
     recipeType: 'VEGETARIAN', mealTypes: ['LUNCH'], groups: ['quick'],
-    title: {en: 'Greek salad', de: 'Griechischer Salat'},
+    title: {en: 'Greek salad', de: 'Griechischer Salat', fr: 'Salade grecque'},
     ingredients: [
-      [4, 'piece', 'tomatoes', 'Tomaten'],
-      [1, 'piece', 'cucumber', 'Gurke'],
-      [1, 'piece', 'red onion', 'rote Zwiebel'],
-      [100, 'g', 'kalamata olives', 'Kalamata-Oliven'],
-      [200, 'g', 'feta', 'Feta'],
-      [3, 'tbsp', 'olive oil', 'Olivenöl'],
-      [1, 'tsp', 'dried oregano', 'getrockneter Oregano'],
+      [4, 'piece', 'tomatoes', 'Tomaten', 'tomates'],
+      [1, 'piece', 'cucumber', 'Gurke', 'concombre'],
+      [1, 'piece', 'red onion', 'rote Zwiebel', 'oignon rouge'],
+      [100, 'g', 'kalamata olives', 'Kalamata-Oliven', 'olives de Kalamata'],
+      [200, 'g', 'feta', 'Feta', 'feta'],
+      [3, 'tbsp', 'olive oil', 'Olivenöl', 'huile d’olive'],
+      [1, 'tsp', 'dried oregano', 'getrockneter Oregano', 'origan séché'],
     ],
     steps: {
       en: [
@@ -210,20 +244,25 @@ const RECIPES = [
         'Mit den Oliven anrichten und den Feta im Ganzen daraufsetzen.',
         'Mit Olivenöl beträufeln und mit Oregano bestreuen.',
       ],
+      fr: [
+        'Couper les tomates et le concombre en gros morceaux, l’oignon rouge en rondelles.',
+        'Disposer avec les olives et poser la feta entière par-dessus.',
+        'Arroser d’huile d’olive et parsemer d’origan.',
+      ],
     },
   },
   {
     key: 'pizza', photos: ['pizza'], servings: 2, preparationTime: 30, totalTime: 120,
     recipeType: 'VEGETARIAN', mealTypes: ['DINNER'], groups: [],
-    title: {en: 'Pizza Margherita', de: 'Pizza Margherita'},
+    title: {en: 'Pizza Margherita', de: 'Pizza Margherita', fr: 'Pizza Margherita'},
     ingredients: [
-      [500, 'g', 'flour', 'Mehl'],
-      [7, 'g', 'dry yeast', 'Trockenhefe'],
-      [300, 'ml', 'water', 'Wasser'],
-      [1, 'can', 'peeled tomatoes', 'geschälte Tomaten'],
-      [250, 'g', 'mozzarella', 'Mozzarella'],
-      [1, 'bunch', 'basil', 'Basilikum'],
-      [2, 'tbsp', 'olive oil', 'Olivenöl'],
+      [500, 'g', 'flour', 'Mehl', 'farine'],
+      [7, 'g', 'dry yeast', 'Trockenhefe', 'levure sèche'],
+      [300, 'ml', 'water', 'Wasser', 'eau'],
+      [1, 'can', 'peeled tomatoes', 'geschälte Tomaten', 'tomates pelées'],
+      [250, 'g', 'mozzarella', 'Mozzarella', 'mozzarella'],
+      [1, 'bunch', 'basil', 'Basilikum', 'basilic'],
+      [2, 'tbsp', 'olive oil', 'Olivenöl', 'huile d’olive'],
     ],
     steps: {
       en: [
@@ -238,21 +277,27 @@ const RECIPES = [
         'Den Teig dünn ausziehen, die Tomaten verteilen und mit zerzupftem Mozzarella belegen.',
         'Bei höchster Stufe 10 Minuten backen und mit frischem Basilikum servieren.',
       ],
+      fr: [
+        'Pétrir la farine, la levure, l’eau et une pincée de sel jusqu’à obtenir une pâte lisse, puis la laisser lever 60 minutes.',
+        'Écraser les tomates pelées et les assaisonner de sel et d’huile d’olive.',
+        'Étaler finement la pâte, répartir les tomates et garnir de mozzarella déchirée.',
+        'Cuire 10 minutes au four, à la température maximale, et finir avec du basilic frais.',
+      ],
     },
   },
   {
     key: 'risotto', photos: ['risotto'], servings: 4, preparationTime: 15, totalTime: 40,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
-    title: {en: 'Chicken & mushroom risotto', de: 'Risotto mit Hähnchen und Pilzen'},
+    title: {en: 'Chicken & mushroom risotto', de: 'Risotto mit Hähnchen und Pilzen', fr: 'Risotto au poulet et aux champignons'},
     ingredients: [
-      [300, 'g', 'risotto rice', 'Risottoreis'],
-      [300, 'g', 'mushrooms', 'Champignons'],
-      [300, 'g', 'chicken breast', 'Hähnchenbrust'],
-      [1, 'l', 'chicken stock', 'Hühnerbrühe'],
-      [100, 'ml', 'white wine', 'Weißwein'],
-      [1, 'piece', 'shallot', 'Schalotte'],
-      [60, 'g', 'parmesan', 'Parmesan'],
-      [30, 'g', 'butter', 'Butter'],
+      [300, 'g', 'risotto rice', 'Risottoreis', 'riz à risotto'],
+      [300, 'g', 'mushrooms', 'Champignons', 'champignons de Paris'],
+      [300, 'g', 'chicken breast', 'Hähnchenbrust', 'blanc de poulet'],
+      [1, 'l', 'chicken stock', 'Hühnerbrühe', 'bouillon de volaille'],
+      [100, 'ml', 'white wine', 'Weißwein', 'vin blanc'],
+      [1, 'piece', 'shallot', 'Schalotte', 'échalote'],
+      [60, 'g', 'parmesan', 'Parmesan', 'parmesan'],
+      [30, 'g', 'butter', 'Butter', 'beurre'],
     ],
     steps: {
       en: [
@@ -269,20 +314,27 @@ const RECIPES = [
         'Die heiße Hühnerbrühe nach und nach unter Rühren zugeben, etwa 18 Minuten.',
         'Hähnchen, Champignons, Parmesan und die restliche Butter unterheben.',
       ],
+      fr: [
+        'Émincer les champignons, couper le blanc de poulet et l’échalote en dés.',
+        'Faire dorer le poulet et les champignons dans la moitié du beurre et réserver.',
+        'Faire suer l’échalote, ajouter le riz et déglacer au vin blanc.',
+        'Ajouter le bouillon chaud louche par louche, en remuant, pendant environ 18 minutes.',
+        'Incorporer le poulet, les champignons, le parmesan et le reste du beurre.',
+      ],
     },
   },
   {
     key: 'bananaBread', photos: ['bananaBread'], servings: 12, preparationTime: 15, totalTime: 75,
     recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'SNACK'], groups: ['baking'],
-    title: {en: 'Banana bread with walnuts', de: 'Bananenbrot mit Walnüssen'},
+    title: {en: 'Banana bread with walnuts', de: 'Bananenbrot mit Walnüssen', fr: 'Banana bread aux noix'},
     ingredients: [
-      [3, 'piece', 'ripe bananas', 'reife Bananen'],
-      [250, 'g', 'flour', 'Mehl'],
-      [100, 'g', 'brown sugar', 'brauner Zucker'],
-      [80, 'g', 'butter', 'Butter'],
-      [2, 'piece', 'eggs', 'Eier'],
-      [2, 'tsp', 'baking powder', 'Backpulver'],
-      [80, 'g', 'walnuts', 'Walnüsse'],
+      [3, 'piece', 'ripe bananas', 'reife Bananen', 'bananes bien mûres'],
+      [250, 'g', 'flour', 'Mehl', 'farine'],
+      [100, 'g', 'brown sugar', 'brauner Zucker', 'sucre roux'],
+      [80, 'g', 'butter', 'Butter', 'beurre'],
+      [2, 'piece', 'eggs', 'Eier', 'œufs'],
+      [2, 'tsp', 'baking powder', 'Backpulver', 'levure chimique'],
+      [80, 'g', 'walnuts', 'Walnüsse', 'cerneaux de noix'],
     ],
     steps: {
       en: [
@@ -295,21 +347,26 @@ const RECIPES = [
         'Mehl, Backpulver und die gehackten Walnüsse unterheben.',
         'In einer Kastenform bei 180 °C 55 Minuten backen.',
       ],
+      fr: [
+        'Écraser les bananes et les mélanger avec le beurre fondu, le sucre roux et les œufs.',
+        'Incorporer la farine, la levure et les noix concassées.',
+        'Cuire 55 minutes à 180 °C dans un moule à cake.',
+      ],
     },
   },
   {
     key: 'chili', photos: ['chili'], servings: 6, preparationTime: 20, totalTime: 60,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
-    title: {en: 'Chili con carne', de: 'Chili con Carne'},
+    title: {en: 'Chili con carne', de: 'Chili con Carne', fr: 'Chili con carne'},
     ingredients: [
-      [500, 'g', 'ground beef', 'Rinderhackfleisch'],
-      [2, 'can', 'kidney beans', 'Kidneybohnen'],
-      [1, 'can', 'sweetcorn', 'Mais'],
-      [2, 'can', 'chopped tomatoes', 'gehackte Tomaten'],
-      [2, 'piece', 'onions', 'Zwiebeln'],
-      [1, 'piece', 'red bell pepper', 'rote Paprika'],
-      [2, 'tsp', 'chili powder', 'Chilipulver'],
-      [1, 'tsp', 'cumin', 'Kreuzkümmel'],
+      [500, 'g', 'ground beef', 'Rinderhackfleisch', 'bœuf haché'],
+      [2, 'can', 'kidney beans', 'Kidneybohnen', 'haricots rouges'],
+      [1, 'can', 'sweetcorn', 'Mais', 'maïs'],
+      [2, 'can', 'chopped tomatoes', 'gehackte Tomaten', 'tomates concassées'],
+      [2, 'piece', 'onions', 'Zwiebeln', 'oignons'],
+      [1, 'piece', 'red bell pepper', 'rote Paprika', 'poivron rouge'],
+      [2, 'tsp', 'chili powder', 'Chilipulver', 'piment en poudre'],
+      [1, 'tsp', 'cumin', 'Kreuzkümmel', 'cumin'],
     ],
     steps: {
       en: [
@@ -322,20 +379,25 @@ const RECIPES = [
         'Chilipulver und Kreuzkümmel dazugeben, dann die gehackten Tomaten.',
         'Kidneybohnen und Mais unterrühren und 30 Minuten köcheln lassen.',
       ],
+      fr: [
+        'Faire revenir le bœuf haché avec les oignons et le poivron rouge coupés en dés.',
+        'Ajouter le piment et le cumin, puis les tomates concassées.',
+        'Incorporer les haricots rouges et le maïs et laisser mijoter 30 minutes.',
+      ],
     },
   },
   {
     key: 'applePie', photos: ['applePie'], servings: 8, preparationTime: 30, totalTime: 90,
     recipeType: 'VEGETARIAN', mealTypes: ['DESSERT'], groups: ['baking'],
-    title: {en: 'Apple cake with vanilla ice cream', de: 'Apfelkuchen mit Vanilleeis'},
+    title: {en: 'Apple cake with vanilla ice cream', de: 'Apfelkuchen mit Vanilleeis', fr: 'Gâteau aux pommes et glace vanille'},
     ingredients: [
-      [4, 'piece', 'apples', 'Äpfel'],
-      [200, 'g', 'flour', 'Mehl'],
-      [125, 'g', 'butter', 'Butter'],
-      [100, 'g', 'sugar', 'Zucker'],
-      [2, 'piece', 'eggs', 'Eier'],
-      [1, 'tsp', 'cinnamon', 'Zimt'],
-      [500, 'ml', 'vanilla ice cream', 'Vanilleeis'],
+      [4, 'piece', 'apples', 'Äpfel', 'pommes'],
+      [200, 'g', 'flour', 'Mehl', 'farine'],
+      [125, 'g', 'butter', 'Butter', 'beurre'],
+      [100, 'g', 'sugar', 'Zucker', 'sucre'],
+      [2, 'piece', 'eggs', 'Eier', 'œufs'],
+      [1, 'tsp', 'cinnamon', 'Zimt', 'cannelle'],
+      [500, 'ml', 'vanilla ice cream', 'Vanilleeis', 'glace à la vanille'],
     ],
     steps: {
       en: [
@@ -350,20 +412,26 @@ const RECIPES = [
         'Den Teig in eine Form streichen, mit den Äpfeln belegen und bei 175 °C 45 Minuten backen.',
         'Warm mit einer Kugel Vanilleeis servieren.',
       ],
+      fr: [
+        'Battre le beurre, le sucre et les œufs jusqu’à obtenir un mélange crémeux, puis incorporer la farine.',
+        'Éplucher les pommes, les couper en quartiers et les mélanger avec la cannelle.',
+        'Étaler la pâte dans un moule, la couvrir de pommes et cuire 45 minutes à 175 °C.',
+        'Servir tiède avec une boule de glace à la vanille.',
+      ],
     },
   },
   {
     key: 'salmon', photos: ['salmon'], servings: 2, preparationTime: 15, totalTime: 35,
     recipeType: 'MEAT', mealTypes: ['DINNER'], groups: ['quick'],
-    title: {en: 'Glazed salmon with roast vegetables', de: 'Glasierter Lachs mit Ofengemüse'},
+    title: {en: 'Glazed salmon with roast vegetables', de: 'Glasierter Lachs mit Ofengemüse', fr: 'Saumon laqué et légumes rôtis'},
     ingredients: [
-      [2, 'piece', 'salmon fillets', 'Lachsfilets'],
-      [250, 'g', 'brussels sprouts', 'Rosenkohl'],
-      [2, 'piece', 'carrots', 'Karotten'],
-      [300, 'g', 'potatoes', 'Kartoffeln'],
-      [2, 'tbsp', 'honey', 'Honig'],
-      [2, 'tbsp', 'soy sauce', 'Sojasoße'],
-      [2, 'tbsp', 'olive oil', 'Olivenöl'],
+      [2, 'piece', 'salmon fillets', 'Lachsfilets', 'pavés de saumon'],
+      [250, 'g', 'brussels sprouts', 'Rosenkohl', 'choux de Bruxelles'],
+      [2, 'piece', 'carrots', 'Karotten', 'carottes'],
+      [300, 'g', 'potatoes', 'Kartoffeln', 'pommes de terre'],
+      [2, 'tbsp', 'honey', 'Honig', 'miel'],
+      [2, 'tbsp', 'soy sauce', 'Sojasoße', 'sauce soja'],
+      [2, 'tbsp', 'olive oil', 'Olivenöl', 'huile d’olive'],
     ],
     steps: {
       en: [
@@ -377,6 +445,12 @@ const RECIPES = [
         'Das Gemüse bei 200 °C 25 Minuten im Ofen rösten.',
         'Honig und Sojasoße verrühren und die Lachsfilets damit bestreichen.',
         'Die Lachsfilets je Seite 3 Minuten braten und auf dem Gemüse servieren.',
+      ],
+      fr: [
+        'Couper les choux de Bruxelles en deux, les carottes et les pommes de terre en morceaux, et les mélanger avec l’huile d’olive.',
+        'Rôtir les légumes 25 minutes au four à 200 °C.',
+        'Mélanger le miel et la sauce soja et en badigeonner les pavés de saumon.',
+        'Saisir le saumon 3 minutes de chaque côté et le servir sur les légumes.',
       ],
     },
   },
@@ -392,34 +466,38 @@ const WEEK = [
   [{recipe: 'pumpkinSoup', servings: 4}],
   [{recipe: 'bolognese', servings: 4}],
   [{recipe: 'pizza', servings: 2}],
-  [{recipe: 'shakshuka', servings: 2}, {text: {en: 'Dinner at Sam\'s', de: 'Abendessen bei Sam'}}],
+  [{recipe: 'shakshuka', servings: 2}, {text: {en: 'Dinner at Sam\'s', de: 'Abendessen bei Sam', fr: 'Dîner chez Sam'}}],
   [{recipe: 'salmon', servings: 2}, {recipe: 'applePie', servings: 8}],
 ];
 
-// [english, german, spec, recipe it is for (or none), bought already]
+// [name in each of LANGUAGES, spec, recipe it is for (or none), bought already]
 const SHOPPING = [
-  ['Chicken breast', 'Hähnchenbrust', '600 g', 'chickenCurry'],
-  ['Coconut milk', 'Kokosmilch', '600 ml', 'chickenCurry'],
-  ['Basmati rice', 'Basmatireis', '250 g', 'chickenCurry'],
-  ['Hokkaido pumpkin', 'Hokkaido-Kürbis', '1 kg', 'pumpkinSoup'],
-  ['Ginger', 'Ingwer', '40 g', 'pumpkinSoup'],
-  ['Ground beef', 'Hackfleisch', '500 g', 'bolognese'],
-  ['Spaghetti', 'Spaghetti', '400 g', 'bolognese'],
-  ['Chopped tomatoes', 'Gehackte Tomaten', '3 cans', 'bolognese'],
-  ['Carrots', 'Karotten', '3', 'salmon'],
-  ['Mozzarella', 'Mozzarella', '250 g', 'pizza'],
-  ['Basil', 'Basilikum', '2 bunches', 'pizza'],
-  ['Salmon fillets', 'Lachsfilets', '2', 'salmon'],
-  ['Apples', 'Äpfel', '4', 'applePie'],
-  ['Vanilla ice cream', 'Vanilleeis', '500 ml', 'applePie'],
-  ['Coffee', 'Kaffee', null, null],
-  ['Bananas', 'Bananen', null, null],
-  ['Eggs', 'Eier', '10', 'shakshuka', true],
-  ['Milk', 'Milch', '1 l', null, true],
-  ['Feta', 'Feta', '80 g', 'shakshuka', true],
+  ['Chicken breast', 'Hähnchenbrust', 'Blanc de poulet', '600 g', 'chickenCurry'],
+  ['Coconut milk', 'Kokosmilch', 'Lait de coco', '600 ml', 'chickenCurry'],
+  ['Basmati rice', 'Basmatireis', 'Riz basmati', '250 g', 'chickenCurry'],
+  ['Hokkaido pumpkin', 'Hokkaido-Kürbis', 'Potimarron', '1 kg', 'pumpkinSoup'],
+  ['Ginger', 'Ingwer', 'Gingembre', '40 g', 'pumpkinSoup'],
+  ['Ground beef', 'Hackfleisch', 'Bœuf haché', '500 g', 'bolognese'],
+  ['Spaghetti', 'Spaghetti', 'Spaghetti', '400 g', 'bolognese'],
+  ['Chopped tomatoes', 'Gehackte Tomaten', 'Tomates concassées', '3 cans', 'bolognese'],
+  ['Carrots', 'Karotten', 'Carottes', '3', 'salmon'],
+  ['Mozzarella', 'Mozzarella', 'Mozzarella', '250 g', 'pizza'],
+  ['Basil', 'Basilikum', 'Basilic', '2 bunches', 'pizza'],
+  ['Salmon fillets', 'Lachsfilets', 'Pavés de saumon', '2', 'salmon'],
+  ['Apples', 'Äpfel', 'Pommes', '4', 'applePie'],
+  ['Vanilla ice cream', 'Vanilleeis', 'Glace à la vanille', '500 ml', 'applePie'],
+  ['Coffee', 'Kaffee', 'Café', null, null],
+  ['Bananas', 'Bananen', 'Bananes', null, null],
+  ['Eggs', 'Eier', 'Œufs', '10', 'shakshuka', true],
+  ['Milk', 'Milch', 'Lait', '1 l', null, true],
+  ['Feta', 'Feta', 'Feta', '80 g', 'shakshuka', true],
 ];
 
-const GERMAN_SPECS = {'3 cans': '3 Dosen', '2 bunches': '2 Bund'};
+// The specs above as they are written in the other languages.
+const SPECS = {
+  de: {'3 cans': '3 Dosen', '2 bunches': '2 Bund'},
+  fr: {'3 cans': '3 boîtes', '2 bunches': '2 bottes'},
+};
 
 /** A recipe that is not in the cookbook yet: it is on the page being scanned. */
 export const SCAN_PAGE = {
@@ -459,6 +537,24 @@ export const SCAN_PAGE = {
     tip: 'Tipp: Im Spätsommer, wenn die Zwetschgen am besten sind, gleich ein zweites Blech backen. Der Kuchen lässt sich sehr gut einfrieren und ist in einer Stunde aufgetaut.',
     page: 87,
   },
+  fr: {
+    chapter: 'Gâteaux et pâtisseries',
+    title: 'Le gâteau aux quetsches de mamie',
+    subtitle: 'Pour 12 parts · Cuisson 40 minutes',
+    ingredients: ['500 g de farine', '1 sachet de levure sèche', '250 ml de lait tiède', '75 g de sucre',
+      '75 g de beurre mou', '1 œuf', '1 pincée de sel', '1,5 kg de quetsches', '2 c. à soupe de sucre à la cannelle'],
+    steps: [
+      'Mélanger la farine et la levure. Ajouter le lait, le sucre, le beurre, l’œuf et le sel et pétrir jusqu’à obtenir une pâte lisse. Laisser lever une heure dans un endroit chaud.',
+      'Pendant ce temps, laver les quetsches, les couper en deux et les dénoyauter.',
+      'Étaler la pâte sur une plaque beurrée et la recouvrir de quetsches bien serrées, face coupée vers le haut, comme des tuiles.',
+      'Laisser lever encore 15 minutes, puis cuire environ 40 minutes à 200 °C.',
+      'Saupoudrer de sucre à la cannelle tant que le gâteau est chaud. Délicieux avec de la crème fouettée.',
+    ],
+    ingredientsHeading: 'Ingrédients',
+    stepsHeading: 'Préparation',
+    tip: 'Astuce : à la fin de l’été, quand les quetsches sont à leur meilleur, en préparer tout de suite une deuxième plaque. Le gâteau se congèle très bien et décongèle en une heure.',
+    page: 87,
+  },
 };
 
 export const DISPLAY_NAME = 'Alex';
@@ -475,8 +571,8 @@ export const recipesIn = (lang) => RECIPES.map((recipe) => ({
     recipeType: recipe.recipeType,
     mealTypes: recipe.mealTypes,
     preparationSteps: recipe.steps[lang],
-    neededIngredients: recipe.ingredients.map(([amount, unit, en, de]) => ({
-      amount, unit: UNITS[unit][lang], ingredient: {name: lang === 'de' ? de : en},
+    neededIngredients: recipe.ingredients.map(([amount, unit, ...names]) => ({
+      amount, unit: UNITS[unit][lang], ingredient: {name: names[LANGUAGES.indexOf(lang)]},
     })),
   },
 }));
@@ -487,12 +583,15 @@ export const weekIn = (lang) => WEEK.map((meals) => meals.map((meal) => meal.tex
   {text: meal.text[lang]} :
   {...meal, title: recipeTitle(meal.recipe, lang)}));
 
-export const shoppingIn = (lang) => SHOPPING.map(([en, de, spec, recipe, bought]) => ({
-  name: lang === 'de' ? de : en,
-  spec: lang === 'de' && spec ? GERMAN_SPECS[spec] ?? spec.replace('.', ',') : spec,
-  recipe,
-  bought: bought === true,
-}));
+export const shoppingIn = (lang) => SHOPPING.map((row) => {
+  const [spec, recipe, bought] = row.slice(LANGUAGES.length);
+  return {
+    name: row[LANGUAGES.indexOf(lang)],
+    spec: SPECS[lang]?.[spec] ?? spec,
+    recipe,
+    bought: bought === true,
+  };
+});
 
 // The second member of the demo household, who is also in the week plan ("Dinner at Sam's").
 export const PARTNER_NAME = 'Sam';
@@ -503,7 +602,7 @@ export const IMPORT_URL = 'https://example.com/shakshuka';
 
 // What the week planner is asked for: lunch and dinner every day, quick on workdays.
 export const PLANNING_PROFILE = {
-  name: {en: 'Our usual week', de: 'Unsere übliche Woche'},
+  name: {en: 'Our usual week', de: 'Unsere übliche Woche', fr: 'Notre semaine habituelle'},
   workdays: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'],
   weekend: ['SATURDAY', 'SUNDAY'],
   meals: ['LUNCH', 'DINNER'],
