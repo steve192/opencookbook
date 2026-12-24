@@ -194,7 +194,7 @@ try {
       const screenshotFiles = BANNER_SHOTS.map((name) => shotFile(phoneDir, name));
       const outFile = path.join(LANDING_OUT, 'public', `og-${lang}.png`);
       await fs.mkdir(path.dirname(outFile), {recursive: true});
-      await renderBanner(browser, {lang, iconUrl: `${APP_URL}/icons/icon-512.png`, screenshotFiles, outFile});
+      await renderBanner(browser, {lang, iconUrl: `${APP_URL}/icons/maskable-512.png`, screenshotFiles, outFile});
       console.log(`[${lang}] ${path.relative(root, outFile)}`);
     } else {
       console.log(`[${lang}] no banner: it needs ${BANNER_SHOTS.join(', ')}`);

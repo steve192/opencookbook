@@ -50,7 +50,7 @@ const template = ({icon, tagline, screenshots}) => `<!doctype html>
  * @param {import('playwright').Browser} browser
  * @param {object} options
  * @param {string} options.lang
- * @param {string} options.iconUrl the app icon, as the web app serves it
+ * @param {string} options.iconUrl the app icon with its background, as the web app serves it
  * @param {string[]} options.screenshotFiles three PNGs, left to right
  * @param {string} options.outFile
  */
