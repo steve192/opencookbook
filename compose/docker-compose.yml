@@ -65,6 +65,7 @@ services:
     volumes:
       - ${LEGAL_DIR:-./legal}:/opencookbook/legal:ro
       - ${IMAGES_MOUNT_DIR}:/opencookbook/recipe-images
+      - ${BACKUP_DIR:-./backups}:/opencookbook/backups
   postgres:
     image: postgres:16-alpine
     environment:
