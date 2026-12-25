@@ -29,6 +29,7 @@ services:
   backend:
     image: ghcr.io/steve192/opencookbook-apiserver:${tag}
     restart: always
+    mem_limit: ${BACKEND_MEMORY_LIMIT:-384m}
     depends_on:
       - recipe-scrapers
       - postgres
