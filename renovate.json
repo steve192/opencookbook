@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits"
+  ],
+  "timezone": "UTC",
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "rangeStrategy": "pin",
+  "minimumReleaseAge": "7 days",
+  "labels": [
+    "dependencies"
+  ],
+  "lockFileMaintenance": {
+    "description": "Renovate only bumps direct dependencies. A weekly refresh of the lock file keeps the transitive ones current as well. A refresh has no release date, so with the default timestamp-required it would wait for minimumReleaseAge forever",
+    "enabled": true,
+    "minimumReleaseAgeBehaviour": "timestamp-optional"
+  },
+  "packageRules": [
+    {
+      "description": "The Playwright package only works with the browsers of its own image version",
+      "matchPackageNames": [
+        "playwright",
+        "mcr.microsoft.com/playwright"
+      ],
+      "groupName": "playwright"
+    },
+    {
+      "description": "PostgreSQL majors move together with the rest of CookPal's databases",
+      "matchDepNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    }
+  ]
+}
