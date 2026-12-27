@@ -66,6 +66,7 @@ services:
       - ${LEGAL_DIR:-./legal}:/opencookbook/legal:ro
       - ${IMAGES_MOUNT_DIR}:/opencookbook/recipe-images
       - ${BACKUP_DIR:-./backups}:/opencookbook/backups
+      - ${VOICE_MODELS_DIR:-./voice-models}:/opencookbook/voice-models
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
