@@ -74,10 +74,10 @@ mkdir -p out
 echo "Starting apiserver:$APISERVER_TAG and frontend:$FRONTEND_TAG"
 # Pulled every time, so "latest" really is the latest release.
 if [[ "$pull" == true ]]; then
-  docker compose pull --quiet apiserver web
+  docker compose pull --quiet apiserver frontend
 fi
-if ! docker compose up --detach --wait postgres apiserver web; then
-  docker compose logs --tail 60 apiserver web
+if ! docker compose up --detach --wait postgres apiserver frontend; then
+  docker compose logs --tail 60 apiserver frontend
   echo "The apps did not come up; their last log lines are above." >&2
   exit 1
 fi

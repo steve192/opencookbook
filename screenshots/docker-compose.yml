@@ -26,7 +26,7 @@ services:
       - DB_URI=jdbc:postgresql://postgres:5432/cookpal
       - DB_USERNAME=cookpal
       - DB_PASSWORD=screenshots
-      - INSTANCE_URL=http://web
+      - INSTANCE_URL=http://frontend
       # No ML subsystem; the scanning shot answers page detection in the browser.
       - OPENCOOKBOOK_ML_SERVICEURL=
     healthcheck:
@@ -34,7 +34,8 @@ services:
       interval: 5s
       start_period: 5m
 
-  web:
+  # Not "web": browsers only open that name over https, as it is a top-level domain.
+  frontend:
     image: ghcr.io/steve192/opencookbook-frontend:${FRONTEND_TAG:-latest}
     healthcheck:
       test: curl -sf -o /dev/null http://localhost/
@@ -47,7 +48,7 @@ services:
     user: ${HOST_UID:-1000}:${HOST_GID:-1000}
     environment:
       - HOME=/tmp
-      - COOKPAL_WEB_URL=http://web
+      - COOKPAL_WEB_URL=http://frontend
       - COOKPAL_API_URL=http://apiserver:8080
     volumes:
       - ./out:/app/out

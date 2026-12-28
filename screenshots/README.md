@@ -17,7 +17,7 @@ Screenshots are written to `out/<language>/<device>/` in dark mode, at 1080 x 21
 
 | # | Screen | What is shown |
 |---|---|---|
-| 01 | Recipe list | Two recipe groups and the loose recipes |
+| 01 | Recipe list | The favourites, two collections and the recipes in none of them |
 | 02 | Ingredient scan | "What should I cook?" after a photo of ingredients, opened from the add menu, with the recognised ones chosen |
 | 03 | Recipe detail | Shakshuka with times, diet and ingredients |
 | 04 | Week plan | The current week, including leftovers and a meal without a recipe |
@@ -27,8 +27,10 @@ Screenshots are written to `out/<language>/<device>/` in dark mode, at 1080 x 21
 | 08 | Recipe import | The import screen with a recipe link typed in, not yet imported |
 | 09 | Nutrition | Shakshuka with its nutrition sheet open |
 | 10 | Week suggestion | The week the planner proposes for next week, before it is accepted |
-| 11 | Household | A household of two: the demo user and a second member |
-| 12 to 19 | Kitchen tools | Each tool with its default inputs; on the desktop the result floats beside the questions |
+| 11 | Recipe note | Banana bread scrolled to its note |
+| 12 | Shopping suggestions | The shopping list scrolled to what is bought every week and is due again |
+| 13 | Household | A household of two: the demo user and a second member |
+| 14 to 21 | Kitchen tools | Each tool with its default inputs; on the desktop the result floats beside the questions |
 
 The store listing uses the first seven. The others are for the landing page; only the kitchen tools are
 also taken on the desktop.
@@ -92,12 +94,12 @@ screen changes; `src/recording.mjs` turns them into the animation at their origi
 
 - Screens and how they are set up: `src/shots.mjs`. The few button texts a shot clicks are in
   `LABELS` there and have to follow the app's language files.
-- Recipes, groups, week plan, shopping list and the scanned page: `src/sample-data.mjs`. A recipe can have
+- Recipes, collections, favourites, notes, week plan, shopping list and the scanned page: `src/sample-data.mjs`. A recipe can have
   several photos; the bolognese has three, for the README animation to swipe through.
 - Screen sizes, more devices (such as tablets), and light or dark mode: `DEVICES` and `COLOR_SCHEME` in
   `src/take-screenshots.mjs`. Which devices a shot is taken on: its `devices` in `src/shots.mjs`.
 
-The web app is served below `/app`, so every page the shots open is `http://web/app/...`. The household
+The web app is served below `/app`, so every page the shots open is `http://frontend/app/...`. The household
 is only created when the household shot runs, because with one the week plan, the shopping list and the
 recipe list grow switchers that the other shots should not show. That is why it is the last store shot; the tool screens show no switchers.
 

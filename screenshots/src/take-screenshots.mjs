@@ -87,10 +87,12 @@ for (const [what, url] of [['web app', WEB_URL], ['apiserver', `${API_URL}/api/v
   }
 }
 
-// Waits for what a screen fetches, and for the pictures it shows to be drawn.
+// Waits for what a screen fetches, and for the pictures it shows to be drawn. The app shows a placeholder until a
+// photo has arrived, which a slow computer may take a while for.
 const settle = async (page) => {
   await page.waitForLoadState('networkidle');
-  await page.waitForFunction(() => [...document.images].every((image) => image.complete));
+  await page.waitForFunction(() => [...document.images].every((image) =>
+    image.complete && !image.src.includes('placeholder')));
   await page.waitForTimeout(800);
 };
 

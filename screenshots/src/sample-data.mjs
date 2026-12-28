@@ -19,8 +19,9 @@ const UNITS = {
   piece: {en: '', de: '', fr: ''},
 };
 
-// Few on purpose: the list shows a group as one tile, and the photos of loose recipes sell better.
-export const GROUPS = {
+// Few on purpose, as the photos of loose recipes sell better. A tile shows its first recipe's photo, so no two
+// collections, nor the favourites, start with the same one.
+export const COLLECTIONS = {
   quick: {en: 'Quick & easy', de: 'Schnell & einfach', fr: 'Rapide et facile'},
   baking: {en: 'Baking & sweets', de: 'Backen & Süßes', fr: 'Pâtisserie et douceurs'},
 };
@@ -29,7 +30,7 @@ export const GROUPS = {
 const RECIPES = [
   {
     key: 'bolognese', photos: ['bolognese', 'bolognese2', 'bolognese3'], servings: 4, preparationTime: 20, totalTime: 70,
-    recipeType: 'MEAT', mealTypes: ['LUNCH', 'DINNER'], groups: [],
+    recipeType: 'MEAT', mealTypes: ['LUNCH', 'DINNER'], collections: [],
     title: {en: 'Spaghetti Bolognese', de: 'Spaghetti Bolognese', fr: 'Spaghetti bolognaise'},
     ingredients: [
       [400, 'g', 'spaghetti', 'Spaghetti', 'spaghetti'],
@@ -74,7 +75,7 @@ const RECIPES = [
   },
   {
     key: 'shakshuka', photos: ['shakshuka'], servings: 2, preparationTime: 10, totalTime: 30,
-    recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'LUNCH'], groups: ['quick'],
+    recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'LUNCH'], collections: [],
     title: {en: 'Shakshuka with feta', de: 'Shakshuka mit Feta', fr: 'Chakchouka à la feta'},
     ingredients: [
       [4, 'piece', 'eggs', 'Eier', 'œufs'],
@@ -114,7 +115,7 @@ const RECIPES = [
   },
   {
     key: 'pancakes', photos: ['pancakes'], servings: 4, preparationTime: 10, totalTime: 25,
-    recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST'], groups: ['quick', 'baking'],
+    recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST'], collections: ['baking'],
     title: {en: 'Fluffy pancakes with berries', de: 'Fluffige Pancakes mit Beeren', fr: 'Pancakes moelleux aux fruits rouges'},
     ingredients: [
       [250, 'g', 'flour', 'Mehl', 'farine'],
@@ -149,7 +150,7 @@ const RECIPES = [
   },
   {
     key: 'pumpkinSoup', photos: ['pumpkinSoup'], servings: 4, preparationTime: 15, totalTime: 40,
-    recipeType: 'VEGAN', mealTypes: ['LUNCH', 'DINNER'], groups: [],
+    recipeType: 'VEGAN', mealTypes: ['LUNCH', 'DINNER'], collections: [],
     title: {en: 'Creamy pumpkin soup', de: 'Cremige Kürbissuppe', fr: 'Velouté de potimarron'},
     ingredients: [
       [1, 'kg', 'hokkaido pumpkin', 'Hokkaido-Kürbis', 'potimarron'],
@@ -183,7 +184,7 @@ const RECIPES = [
   },
   {
     key: 'chickenCurry', photos: ['chickenCurry'], servings: 4, preparationTime: 20, totalTime: 45,
-    recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
+    recipeType: 'MEAT', mealTypes: ['DINNER'], collections: [],
     title: {en: 'Chicken curry', de: 'Hähnchen-Curry', fr: 'Curry de poulet'},
     ingredients: [
       [600, 'g', 'chicken breast', 'Hähnchenbrust', 'blanc de poulet'],
@@ -222,7 +223,7 @@ const RECIPES = [
   },
   {
     key: 'greekSalad', photos: ['greekSalad'], servings: 2, preparationTime: 15, totalTime: 15,
-    recipeType: 'VEGETARIAN', mealTypes: ['LUNCH'], groups: ['quick'],
+    recipeType: 'VEGETARIAN', mealTypes: ['LUNCH'], collections: ['quick'],
     title: {en: 'Greek salad', de: 'Griechischer Salat', fr: 'Salade grecque'},
     ingredients: [
       [4, 'piece', 'tomatoes', 'Tomaten', 'tomates'],
@@ -253,7 +254,7 @@ const RECIPES = [
   },
   {
     key: 'pizza', photos: ['pizza'], servings: 2, preparationTime: 30, totalTime: 120,
-    recipeType: 'VEGETARIAN', mealTypes: ['DINNER'], groups: [],
+    recipeType: 'VEGETARIAN', mealTypes: ['DINNER'], collections: [],
     title: {en: 'Pizza Margherita', de: 'Pizza Margherita', fr: 'Pizza Margherita'},
     ingredients: [
       [500, 'g', 'flour', 'Mehl', 'farine'],
@@ -287,7 +288,7 @@ const RECIPES = [
   },
   {
     key: 'risotto', photos: ['risotto'], servings: 4, preparationTime: 15, totalTime: 40,
-    recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
+    recipeType: 'MEAT', mealTypes: ['DINNER'], collections: [],
     title: {en: 'Chicken & mushroom risotto', de: 'Risotto mit Hähnchen und Pilzen', fr: 'Risotto au poulet et aux champignons'},
     ingredients: [
       [300, 'g', 'risotto rice', 'Risottoreis', 'riz à risotto'],
@@ -325,10 +326,10 @@ const RECIPES = [
   },
   {
     key: 'bananaBread', photos: ['bananaBread'], servings: 12, preparationTime: 15, totalTime: 75,
-    recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'SNACK'], groups: ['baking'],
+    recipeType: 'VEGETARIAN', mealTypes: ['BREAKFAST', 'SNACK'], collections: ['baking'],
     title: {en: 'Banana bread with walnuts', de: 'Bananenbrot mit Walnüssen', fr: 'Banana bread aux noix'},
     ingredients: [
-      [3, 'piece', 'ripe bananas', 'reife Bananen', 'bananes bien mûres'],
+      [3, 'piece', 'ripe bananas', 'reife Bananen', 'bananes'],
       [250, 'g', 'flour', 'Mehl', 'farine'],
       [100, 'g', 'brown sugar', 'brauner Zucker', 'sucre roux'],
       [80, 'g', 'butter', 'Butter', 'beurre'],
@@ -356,7 +357,7 @@ const RECIPES = [
   },
   {
     key: 'chili', photos: ['chili'], servings: 6, preparationTime: 20, totalTime: 60,
-    recipeType: 'MEAT', mealTypes: ['DINNER'], groups: [],
+    recipeType: 'MEAT', mealTypes: ['DINNER'], collections: [],
     title: {en: 'Chili con carne', de: 'Chili con Carne', fr: 'Chili con carne'},
     ingredients: [
       [500, 'g', 'ground beef', 'Rinderhackfleisch', 'bœuf haché'],
@@ -388,7 +389,7 @@ const RECIPES = [
   },
   {
     key: 'applePie', photos: ['applePie'], servings: 8, preparationTime: 30, totalTime: 90,
-    recipeType: 'VEGETARIAN', mealTypes: ['DESSERT'], groups: ['baking'],
+    recipeType: 'VEGETARIAN', mealTypes: ['DESSERT'], collections: ['baking'],
     title: {en: 'Apple cake with vanilla ice cream', de: 'Apfelkuchen mit Vanilleeis', fr: 'Gâteau aux pommes et glace vanille'},
     ingredients: [
       [4, 'piece', 'apples', 'Äpfel', 'pommes'],
@@ -422,7 +423,7 @@ const RECIPES = [
   },
   {
     key: 'salmon', photos: ['salmon'], servings: 2, preparationTime: 15, totalTime: 35,
-    recipeType: 'MEAT', mealTypes: ['DINNER'], groups: ['quick'],
+    recipeType: 'MEAT', mealTypes: ['DINNER'], collections: ['quick'],
     title: {en: 'Glazed salmon with roast vegetables', de: 'Glasierter Lachs mit Ofengemüse', fr: 'Saumon laqué et légumes rôtis'},
     ingredients: [
       [2, 'piece', 'salmon fillets', 'Lachsfilets', 'pavés de saumon'],
@@ -470,6 +471,20 @@ const WEEK = [
   [{recipe: 'salmon', servings: 2}, {recipe: 'applePie', servings: 8}],
 ];
 
+// Without the bolognese: the list leaves out what is in a collection, and the README animation opens it there.
+export const FAVOURITES = ['shakshuka', 'bananaBread', 'pizza'];
+
+/** How many days ago a recipe was last cooked. */
+export const COOKED_DAYS_AGO = {bolognese: 16, shakshuka: 12, bananaBread: 9, pizza: 23};
+
+export const NOTES = {
+  bananaBread: {
+    en: '80 g of sugar is sweet enough for us. Needs 10 minutes longer in our oven.',
+    de: 'Uns reichen 80 g Zucker. In unserem Ofen braucht es 10 Minuten länger.',
+    fr: '80 g de sucre nous suffisent. Dans notre four, compter 10 minutes de plus.',
+  },
+};
+
 // [name in each of LANGUAGES, spec, recipe it is for (or none), bought already]
 const SHOPPING = [
   ['Chicken breast', 'Hähnchenbrust', 'Blanc de poulet', '600 g', 'chickenCurry'],
@@ -484,13 +499,19 @@ const SHOPPING = [
   ['Mozzarella', 'Mozzarella', 'Mozzarella', '250 g', 'pizza'],
   ['Basil', 'Basilikum', 'Basilic', '2 bunches', 'pizza'],
   ['Salmon fillets', 'Lachsfilets', 'Pavés de saumon', '2', 'salmon'],
-  ['Apples', 'Äpfel', 'Pommes', '4', 'applePie'],
+  // In the singular in French, as the app takes "Pommes" for the German word for fries.
+  ['Apples', 'Äpfel', 'Pomme', '4', 'applePie'],
   ['Vanilla ice cream', 'Vanilleeis', 'Glace à la vanille', '500 ml', 'applePie'],
-  ['Coffee', 'Kaffee', 'Café', null, null],
   ['Bananas', 'Bananen', 'Bananes', null, null],
   ['Eggs', 'Eier', 'Œufs', '10', 'shakshuka', true],
-  ['Milk', 'Milch', 'Lait', '1 l', null, true],
   ['Feta', 'Feta', 'Feta', '80 g', 'shakshuka', true],
+];
+
+// Bought every week, so the list suggests them again. Not in SHOPPING: what is on the list is not suggested.
+const REGULARS = [
+  ['Milk', 'Milch', 'Lait'],
+  ['Coffee', 'Kaffee', 'Café'],
+  ['Butter', 'Butter', 'Beurre'],
 ];
 
 // The specs above as they are written in the other languages.
@@ -562,7 +583,7 @@ export const DISPLAY_NAME = 'Alex';
 export const recipesIn = (lang) => RECIPES.map((recipe) => ({
   key: recipe.key,
   photos: recipe.photos,
-  groups: recipe.groups,
+  collections: recipe.collections,
   body: {
     title: recipe.title[lang],
     servings: recipe.servings,
@@ -592,6 +613,8 @@ export const shoppingIn = (lang) => SHOPPING.map((row) => {
     bought: bought === true,
   };
 });
+
+export const regularsIn = (lang) => REGULARS.map((names) => names[LANGUAGES.indexOf(lang)]);
 
 // The second member of the demo household, who is also in the week plan ("Dinner at Sam's").
 export const PARTNER_NAME = 'Sam';

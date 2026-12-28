@@ -6,7 +6,7 @@
 
 import path from 'node:path';
 import {flick, touch} from './recording.mjs';
-import {IMPORT_URL, recipeTitle, shoppingIn} from './sample-data.mjs';
+import {IMPORT_URL, recipeTitle, regularsIn, shoppingIn} from './sample-data.mjs';
 
 // The few texts a shot has to find on screen, from the app's language files.
 const LABELS = {
@@ -155,6 +155,8 @@ const STORE_SHOTS = [
     name: 'recipe-import',
     // The link is only typed in; importing it would need the internet.
     open: async ({page, go}) => {
+      // Which sites are supported comes from the scraper service, which is left out.
+      await page.route('**/api/v1/recipes/import/available-hosts', (route) => route.fulfill({json: []}));
       await go('import');
       const field = page.getByRole('textbox');
       await field.fill(IMPORT_URL);
@@ -188,6 +190,23 @@ const STORE_SHOTS = [
         await page.waitForTimeout(400);
         stable = await scrollToTop() ? 0 : stable + 1;
       }
+    },
+  },
+  {
+    name: 'recipe-note',
+    open: async ({page, go, recipeIds}) => {
+      await go(`recipe?recipeId=${recipeIds.bananaBread}`);
+      await page.getByTestId('recipe-note').evaluate((note) => note.scrollIntoView({block: 'center'}));
+      await page.waitForTimeout(400);
+    },
+  },
+  {
+    name: 'shopping-suggestions',
+    open: async ({page, go, lang}) => {
+      await go('shopping');
+      const [regular] = regularsIn(lang);
+      await page.getByText(regular, {exact: true}).filter({visible: true}).first().scrollIntoViewIfNeeded();
+      await page.waitForTimeout(800);
     },
   },
   {

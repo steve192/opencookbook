@@ -6,7 +6,8 @@ import {randomUUID} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
-  DISPLAY_NAME, GROUPS, HOUSEHOLD_NAME, PARTNER_NAME, PLANNING_PROFILE, recipesIn, recipeTitle, shoppingIn, weekIn,
+  COLLECTIONS, COOKED_DAYS_AGO, DISPLAY_NAME, FAVOURITES, HOUSEHOLD_NAME, NOTES, PARTNER_NAME, PLANNING_PROFILE,
+  recipesIn, recipeTitle, regularsIn, shoppingIn, weekIn,
 } from './sample-data.mjs';
 
 const PASSWORD = 'screenshots-demo-password';
@@ -49,8 +50,8 @@ const mondayOf = (date) => {
   return monday;
 };
 
-const isoDay = (monday, offset) => {
-  const day = new Date(monday);
+const isoDay = (start, offset) => {
+  const day = new Date(start);
   day.setUTCDate(day.getUTCDate() + offset);
   return day.toISOString().slice(0, 10);
 };
@@ -120,24 +121,39 @@ const waitForCatalogue = async (api) => {
 };
 
 const seedRecipes = async (api, photosDir) => {
-  const groups = {};
-  for (const [key, title] of Object.entries(GROUPS)) {
-    groups[key] = await api.post('/recipe-groups', {title: title[api.lang]});
-  }
   const ids = {};
   for (const recipe of recipesIn(api.lang)) {
     const images = [];
     for (const photo of recipe.photos) {
       images.push({uuid: await uploadPhoto(api, photosDir, photo)});
     }
-    const created = await api.post('/recipes', {
-      ...recipe.body,
-      images,
-      recipeGroups: recipe.groups.map((key) => ({id: groups[key].id})),
-    });
-    ids[recipe.key] = created.id;
+    ids[recipe.key] = (await api.post('/recipes', {...recipe.body, images})).id;
   }
   return ids;
+};
+
+const seedCollections = async (api, recipeIds) => {
+  const recipes = recipesIn(api.lang);
+  for (const [key, title] of Object.entries(COLLECTIONS)) {
+    const {id} = await api.post('/recipe-collections', {
+      title: title[api.lang], onStartPage: true, rule: null, hiddenInHouseholdIds: [],
+    });
+    const added = recipes.filter((recipe) => recipe.collections.includes(key)).map((recipe) => recipeIds[recipe.key]);
+    await api.post(`/recipe-collections/${id}/recipes`, {added, removed: []});
+  }
+};
+
+// What the account did with its recipes: favourites, notes, and when they were last cooked.
+const seedRecipeUse = async (api, recipeIds, now) => {
+  for (const key of FAVOURITES) {
+    await api.put(`/recipes/${recipeIds[key]}/favourite`);
+  }
+  for (const [key, note] of Object.entries(NOTES)) {
+    await api.put(`/recipes/${recipeIds[key]}/note`, {note: note[api.lang]});
+  }
+  for (const [key, daysAgo] of Object.entries(COOKED_DAYS_AGO)) {
+    await api.put(`/recipes/${recipeIds[key]}/cooked/${isoDay(now, -daysAgo)}`);
+  }
 };
 
 const seedWeekplan = async (api, recipeIds, monday) => {
@@ -154,7 +170,22 @@ const seedWeekplan = async (api, recipeIds, monday) => {
   }
 };
 
-const seedShoppingList = async (api, monday) => {
+// Three weekly purchases are enough for the server to suggest an item, and the last one makes it due today.
+const PURCHASES_DAYS_AGO = [21, 14, 7];
+const HOUR = 60 * 60 * 1000;
+
+const pastPurchases = (lang, now) => regularsIn(lang).flatMap((name) => {
+  const itemId = randomUUID();
+  return PURCHASES_DAYS_AGO.flatMap((daysAgo) => {
+    const boughtAt = now.getTime() - daysAgo * 24 * HOUR;
+    return [
+      {type: 'ADD', opId: randomUUID(), itemId, name, at: new Date(boughtAt - HOUR)},
+      {type: 'BUY', opId: randomUUID(), itemId, at: new Date(boughtAt)},
+    ];
+  });
+});
+
+const seedShoppingList = async (api, monday, now) => {
   await api.put('/users/self/shoppingSettings', {provider: 'COOKPAL'});
   const [list] = await api.get('/shopping/lists');
   // Where each recipe is planned, so an item says which meal it is for.
@@ -165,7 +196,7 @@ const seedShoppingList = async (api, monday) => {
     }
   }));
 
-  const ops = [];
+  const ops = pastPurchases(api.lang, now);
   for (const item of shoppingIn(api.lang)) {
     const itemId = randomUUID();
     ops.push({
@@ -222,9 +253,11 @@ export const seed = async ({apiUrl, lang, photosDir, now = new Date()}) => {
   await api.post('/users/self/onboarding', {displayName: DISPLAY_NAME});
   await waitForCatalogue(api);
   const recipeIds = await seedRecipes(api, photosDir);
+  await seedCollections(api, recipeIds);
+  await seedRecipeUse(api, recipeIds, now);
   const monday = mondayOf(now);
   await seedWeekplan(api, recipeIds, monday);
-  await seedShoppingList(api, monday);
+  await seedShoppingList(api, monday, now);
   const draftId = await seedPlanDraft(api, monday);
   return {
     token: tokens.token, refreshToken: tokens.refreshToken, recipeIds, draftId,
